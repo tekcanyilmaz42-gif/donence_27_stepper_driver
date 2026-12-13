@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "board": "donence_27_stepper_driver.kicad_pcb",
+  "output_dir": "thermal_sim",
+  "case": "motor_mount",
+  "materials": {
+    "copper_k": 398.0,
+    "dielectric_k": {
+      "dielectric 1": 0.3
+    },
+    "via_plating": 0.025,
+    "via_fill_k": 0.0,
+    "pth_fill_k": 58.0,
+    "finish": "hasl",
+    "mask_k": 0.25
+  },
+  "geometry": {
+    "copper_source": "kicad",
+    "nets": {
+      "mode": "custom",
+      "list": [
+        "GND",
+        "VBUS",
+        "+3V3",
+        "OA1",
+        "OA2",
+        "OB1",
+        "OB2",
+        "BRA",
+        "BRB",
+        "SW_NODE",
+        "TMC_5V",
+        "24",
+        "49",
+        "1",
+        "34",
+        "35",
+        "36",
+        "37",
+        "4",
+        "5",
+        "43",
+        "44"
+      ]
+    },
+    "include_tracks": true,
+    "include_zones": true,
+    "include_vias": true,
+    "custom_pads": true,
+    "region": null,
+    "solder_mask": "board",
+    "via_mode": "blocks"
+  },
+  "body_outline": "fab",
+  "sources": [
+    {
+      "ref": "U1",
+      "power": 1.3,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 5,
+        "h": 5,
+        "cx": 0.0,
+        "cy": 0.0,
+        "t": 0.9,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    },
+    {
+      "ref": "U4",
+      "power": 0.15,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 1.6,
+        "h": 2.9,
+        "cx": 0.0,
+        "cy": 0.0,
+        "t": 1.0,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    },
+    {
+      "ref": "U2",
+      "power": 0.4,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 15.4,
+        "h": 20.5,
+        "cx": 0.0,
+        "cy": 0.25,
+        "t": 2.4,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    },
+    {
+      "ref": "R4",
+      "power": 0.16,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 3.2,
+        "h": 1.6,
+        "cx": 0.0,
+        "cy": 0.0,
+        "t": 0.55,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    },
+    {
+      "ref": "R3",
+      "power": 0.16,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 3.2,
+        "h": 1.6,
+        "cx": 0.0,
+        "cy": 0.0,
+        "t": 0.55,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    },
+    {
+      "ref": "L1",
+      "power": 0.04,
+      "preset": "smd_package",
+      "contact": "pads",
+      "body": {
+        "w": 4.0,
+        "h": 4.0,
+        "cx": 0.0,
+        "cy": 0.0,
+        "t": 3.0,
+        "k": 20.0
+      },
+      "attach": {
+        "t": 0.05,
+        "k": 58.0
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "Natural convection + radiation",
+      "type": "convection",
+      "h_mode": "natural",
+      "h": 10,
+      "emissivity": 0.9,
+      "surfaces": [
+        "top_cu",
+        "top_bare",
+        "bottom_bare",
+        "edges",
+        "sources_top",
+        "sources_sides"
+      ]
+    },
+    {
+      "name": "HS window -> gap pad -> motor back (50C)",
+      "type": "fixed",
+      "T": 50.0,
+      "interface": [
+        {
+          "name": "gap pad",
+          "t": 1.0,
+          "k": 3.0
+        }
+      ],
+      "surfaces": [
+        "bottom_cu"
+      ]
+    }
+  ],
+  "ambient_C": 25.0,
+  "solver": {
+    "linear_tolerance": "auto"
+  },
+  "mesh": {
+    "fine": 0.12,
+    "copper": 0.6,
+    "max": 2.4,
+    "copper_far": 0.8,
+    "grade_mm": [
+      3.0,
+      15.0
+    ],
+    "per_part": true
+  }
+}

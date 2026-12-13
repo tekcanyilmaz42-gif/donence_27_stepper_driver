@@ -1,0 +1,6384 @@
+{
+  "tool": "loopviz",
+  "version": "0.1.0.dev0",
+  "board": "donence_27_stepper_driver.kicad_pcb",
+  "note": "All numbers are estimates from a DC current-spreading model; see 'assumptions'.",
+  "summary": {
+    "kind": "switching",
+    "name": "buck_final",
+    "loop_inductance_nh": 3.6128118704000034,
+    "loop_inductance_geometric_nh": 3.6128118704000034,
+    "package_inductance_nh": 0.0,
+    "area_top_mm2": 5.903860739903031,
+    "area_vertical_mm2": 0.26863583044203804,
+    "copper_resistance_mohm": 18.443870801249787,
+    "on_loop_inductance_nh": 14.928700983743683,
+    "off_loop_inductance_nh": 14.073369722800496,
+    "mutual_on_off_nh": 12.69462941807209,
+    "off_copper_resistance_mohm": 18.16615271567873,
+    "hot_components": [
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "shared_components": [
+      "C17",
+      "C18",
+      "L1",
+      "U4"
+    ],
+    "current_a": 0.5
+  },
+  "assumptions": [
+    {
+      "name": "Mode",
+      "text": "DC resistive current spreading (Laplace equation in each copper layer). Not a field solver: no inductance-driven current crowding, no skin or proximity effect."
+    },
+    {
+      "name": "Copper conductivity",
+      "text": "\u03c3 = 5.8e+07 S/m (\u03c1 = 1.72 \u00b5\u03a9\u00b7cm), uniform, temperature rise ignored."
+    },
+    {
+      "name": "Copper thickness",
+      "text": "from the board stackup (35 \u00b5m where missing); current uniform through the foil thickness; plating on outer layers not added."
+    },
+    {
+      "name": "Via / PTH barrels",
+      "text": "resistor \u03c1\u00b7\u0394z / (\u03c0(r\u00b2 \u2212 (r \u2212 t)\u00b2)) with r = drill/2 and plating t = 25 \u00b5m, between copper layer centres; via pads equipotential on each layer."
+    },
+    {
+      "name": "Pads",
+      "text": "every loop pad is an equipotential terminal (ideal solder/lead contact); through-hole loop pads tie all their layers together (component lead in the barrel)."
+    },
+    {
+      "name": "Components",
+      "text": "ideal internal links between their pads unless an ESR is entered; package inductance does not affect a DC solution."
+    },
+    {
+      "name": "Parallel components",
+      "text": "at DC the current split between parallel branches is set by copper resistance only (at switching frequencies inductance dominates the split)."
+    },
+    {
+      "name": "Return currents",
+      "text": "at DC, plane currents spread along the lowest-resistance path; at high frequency they concentrate under the forward path. DC loop sizes are therefore pessimistic for plane returns \u2014 use them to compare layouts."
+    },
+    {
+      "name": "Discretisation",
+      "text": "uniform raster, cell 0.04903220648917946 mm, copper fill fraction from 4\u00d74 sub-samples per cell; narrow tracks need \u22653 cells across for accurate resistance."
+    },
+    {
+      "name": "Solve window",
+      "text": "copper clipped to the loop pads' bounding box + 10 mm; current that would spread further through planes is forced to stay inside, which slightly raises plane resistance (check by increasing the margin)"
+    },
+    {
+      "name": "Loop current",
+      "text": "0.5 A (all DC results scale linearly)."
+    },
+    {
+      "name": "Loop path",
+      "text": "current-weighted centroid of the DC current along equipotential levels of each copper segment (x, y and layer height), straight lines through components at copper height; parallel branches are merged into their current-weighted centroid."
+    },
+    {
+      "name": "Loop inductance",
+      "text": "external (high-frequency) inductance of that path treated as one conductor whose equivalent radius is 0.2235\u00b7(w + t), w = the current's spread around the path (\u221a12\u00b7\u03c3). Package inductance is added only where entered. Because DC return current spreads wider and deeper than HF current, the path \u2014 and so area and L \u2014 is a pessimistic estimate for plane returns: compare layouts, don't sign off on it."
+    },
+    {
+      "name": "Loop area",
+      "text": "top view: projection of the path with self-crossing lobes summed; vertical: in-plane part of the vector area, i.e. the loop the current closes through the stackup."
+    },
+    {
+      "name": "Hot loop",
+      "text": "hot-loop current = on-state \u2212 off-state current, cell by cell on one shared network (exact by linearity of the DC model). Its inductance is L_on + L_off \u2212 2\u00b7M(on, off) of the two current paths. Both loops must follow the current direction so the inductor/output-capacitor part cancels."
+    }
+  ],
+  "warnings": [],
+  "on": {
+    "mode": "dc",
+    "loop": {
+      "name": "on",
+      "pads": "C13.1|C14.1|C15.1 U4.3 U4.2 L1.1 L1.2 C17.1|C18.1 C17.2|C18.2 C13.2|C14.2|C15.2",
+      "components": {}
+    },
+    "settings": {
+      "sigma_s_per_m": 58000000.0,
+      "plating_um": 25.0,
+      "cell_mm": null,
+      "target_cells": 400000,
+      "min_cell_mm": 0.02,
+      "max_cell_mm": 0.25,
+      "supersample": 4,
+      "current_a": 0.5,
+      "source_ref": null,
+      "direct_max_unknowns": 1000000,
+      "window_margin_mm": 10.0
+    },
+    "assumptions": [
+      {
+        "name": "Mode",
+        "text": "DC resistive current spreading (Laplace equation in each copper layer). Not a field solver: no inductance-driven current crowding, no skin or proximity effect."
+      },
+      {
+        "name": "Copper conductivity",
+        "text": "\u03c3 = 5.8e+07 S/m (\u03c1 = 1.72 \u00b5\u03a9\u00b7cm), uniform, temperature rise ignored."
+      },
+      {
+        "name": "Copper thickness",
+        "text": "from the board stackup (35 \u00b5m where missing); current uniform through the foil thickness; plating on outer layers not added."
+      },
+      {
+        "name": "Via / PTH barrels",
+        "text": "resistor \u03c1\u00b7\u0394z / (\u03c0(r\u00b2 \u2212 (r \u2212 t)\u00b2)) with r = drill/2 and plating t = 25 \u00b5m, between copper layer centres; via pads equipotential on each layer."
+      },
+      {
+        "name": "Pads",
+        "text": "every loop pad is an equipotential terminal (ideal solder/lead contact); through-hole loop pads tie all their layers together (component lead in the barrel)."
+      },
+      {
+        "name": "Components",
+        "text": "ideal internal links between their pads unless an ESR is entered; package inductance does not affect a DC solution."
+      },
+      {
+        "name": "Parallel components",
+        "text": "at DC the current split between parallel branches is set by copper resistance only (at switching frequencies inductance dominates the split)."
+      },
+      {
+        "name": "Return currents",
+        "text": "at DC, plane currents spread along the lowest-resistance path; at high frequency they concentrate under the forward path. DC loop sizes are therefore pessimistic for plane returns \u2014 use them to compare layouts."
+      },
+      {
+        "name": "Discretisation",
+        "text": "uniform raster, cell 0.04903220648917946 mm, copper fill fraction from 4\u00d74 sub-samples per cell; narrow tracks need \u22653 cells across for accurate resistance."
+      },
+      {
+        "name": "Solve window",
+        "text": "copper clipped to the loop pads' bounding box + 10 mm; current that would spread further through planes is forced to stay inside, which slightly raises plane resistance (check by increasing the margin)"
+      },
+      {
+        "name": "Loop current",
+        "text": "0.5 A (all DC results scale linearly)."
+      },
+      {
+        "name": "Loop path",
+        "text": "current-weighted centroid of the DC current along equipotential levels of each copper segment (x, y and layer height), straight lines through components at copper height; parallel branches are merged into their current-weighted centroid."
+      },
+      {
+        "name": "Loop inductance",
+        "text": "external (high-frequency) inductance of that path treated as one conductor whose equivalent radius is 0.2235\u00b7(w + t), w = the current's spread around the path (\u221a12\u00b7\u03c3). Package inductance is added only where entered. Because DC return current spreads wider and deeper than HF current, the path \u2014 and so area and L \u2014 is a pessimistic estimate for plane returns: compare layouts, don't sign off on it."
+      },
+      {
+        "name": "Loop area",
+        "text": "top view: projection of the path with self-crossing lobes summed; vertical: in-plane part of the vector area, i.e. the loop the current closes through the stackup."
+      }
+    ],
+    "warnings": [],
+    "geometry": {
+      "length_mm": 33.516856249937675,
+      "area_top_mm2": 30.875964009204413,
+      "area_vertical_mm2": 0.647300582611819,
+      "area_vector_mm2": 26.78796377095516,
+      "l_geom_nh": 14.928700983743683,
+      "l_pkg_nh": 0.0,
+      "l_total_nh": 14.928700983743683,
+      "segments": [
+        {
+          "index": 0,
+          "length_mm": 2.3817804415053443,
+          "l_nh": 0.7262585362516063,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 1,
+          "length_mm": 0.9500000000000028,
+          "l_nh": 0.227017172074758,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 2,
+          "length_mm": 9.930664855885555,
+          "l_nh": 6.203632307608865,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 3,
+          "length_mm": 3.0,
+          "l_nh": 1.4347212333292048,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 4,
+          "length_mm": 6.822924929348462,
+          "l_nh": 4.15601826375585,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 5,
+          "length_mm": 1.8999999999999773,
+          "l_nh": 0.4056008925461454,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 6,
+          "length_mm": 6.913446259383159,
+          "l_nh": 1.0378617574789524,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 7,
+          "length_mm": 1.618039763815176,
+          "l_nh": 0.7375908206983015,
+          "l_pkg_nh": 0.0
+        }
+      ],
+      "layers": [
+        {
+          "name": "F.Cu",
+          "z_mm": 1.5825
+        },
+        {
+          "name": "B.Cu",
+          "z_mm": 0.0175
+        }
+      ],
+      "path": [
+        {
+          "s": 0.0,
+          "x": 138.883,
+          "y": 98.191,
+          "z": 1.5825,
+          "w": 0.9194,
+          "seg": 0,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.2339,
+          "x": 138.6797,
+          "y": 98.0752,
+          "z": 1.5825,
+          "w": 0.4638,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.5744,
+          "x": 138.3443,
+          "y": 98.0166,
+          "z": 1.5825,
+          "w": 0.2253,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.8574,
+          "x": 138.0626,
+          "y": 97.9893,
+          "z": 1.5825,
+          "w": 0.4096,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.9693,
+          "x": 137.9577,
+          "y": 97.9504,
+          "z": 1.5825,
+          "w": 0.0788,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.9972,
+          "x": 137.9334,
+          "y": 97.9368,
+          "z": 1.5825,
+          "w": 0.0901,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.0315,
+          "x": 137.912,
+          "y": 97.9637,
+          "z": 1.5825,
+          "w": 0.2559,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.0686,
+          "x": 137.8878,
+          "y": 97.9918,
+          "z": 1.5825,
+          "w": 0.0728,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.0926,
+          "x": 137.865,
+          "y": 97.9993,
+          "z": 1.5825,
+          "w": 0.3053,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.1171,
+          "x": 137.8451,
+          "y": 97.9851,
+          "z": 1.5825,
+          "w": 0.178,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.137,
+          "x": 137.8252,
+          "y": 97.9846,
+          "z": 1.5825,
+          "w": 0.1789,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.1844,
+          "x": 137.8022,
+          "y": 98.0261,
+          "z": 1.5825,
+          "w": 0.2018,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.2506,
+          "x": 137.7792,
+          "y": 98.0881,
+          "z": 1.5825,
+          "w": 0.096,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.2855,
+          "x": 137.7608,
+          "y": 98.1178,
+          "z": 1.5825,
+          "w": 0.0794,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.3221,
+          "x": 137.7455,
+          "y": 98.0845,
+          "z": 1.5825,
+          "w": 0.1861,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.3681,
+          "x": 137.7256,
+          "y": 98.0431,
+          "z": 1.5825,
+          "w": 0.235,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.3988,
+          "x": 137.695,
+          "y": 98.0412,
+          "z": 1.5825,
+          "w": 0.4967,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.4416,
+          "x": 137.6536,
+          "y": 98.0524,
+          "z": 1.5825,
+          "w": 0.4889,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.4884,
+          "x": 137.6076,
+          "y": 98.0608,
+          "z": 1.5825,
+          "w": 0.4735,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.535,
+          "x": 137.5662,
+          "y": 98.0823,
+          "z": 1.5825,
+          "w": 0.4261,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.573,
+          "x": 137.5356,
+          "y": 98.1047,
+          "z": 1.5825,
+          "w": 0.4268,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.5935,
+          "x": 137.5157,
+          "y": 98.0998,
+          "z": 1.5825,
+          "w": 0.5717,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.6169,
+          "x": 137.5004,
+          "y": 98.0821,
+          "z": 1.5825,
+          "w": 0.2836,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.6358,
+          "x": 137.482,
+          "y": 98.0778,
+          "z": 1.5825,
+          "w": 0.5915,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.6588,
+          "x": 137.459,
+          "y": 98.0788,
+          "z": 1.5825,
+          "w": 0.4878,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.6824,
+          "x": 137.4359,
+          "y": 98.0741,
+          "z": 1.5825,
+          "w": 0.6633,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.7424,
+          "x": 137.3766,
+          "y": 98.0646,
+          "z": 1.5825,
+          "w": 0.6125,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.9606,
+          "x": 137.1587,
+          "y": 98.0549,
+          "z": 1.5825,
+          "w": 0.2565,
+          "seg": 0,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 2.3818,
+          "x": 136.7375,
+          "y": 98.05,
+          "z": 1.5825,
+          "w": 0.6,
+          "seg": 1,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.3318,
+          "x": 136.7375,
+          "y": 99.0,
+          "z": 1.5825,
+          "w": 0.6,
+          "seg": 2,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.9054,
+          "x": 137.3111,
+          "y": 99.0017,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.3067,
+          "x": 137.7124,
+          "y": 99.0026,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.5684,
+          "x": 137.9741,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.7979,
+          "x": 138.2037,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.0339,
+          "x": 138.4396,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.2699,
+          "x": 138.6756,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.4997,
+          "x": 138.9054,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.7296,
+          "x": 139.1353,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.9655,
+          "x": 139.3712,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.2015,
+          "x": 139.6072,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.4313,
+          "x": 139.837,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.6612,
+          "x": 140.0669,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.8971,
+          "x": 140.3029,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.1331,
+          "x": 140.5388,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.3629,
+          "x": 140.7687,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.5928,
+          "x": 140.9985,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.8287,
+          "x": 141.2345,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.0647,
+          "x": 141.4704,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.2946,
+          "x": 141.7003,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.5244,
+          "x": 141.9301,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.7604,
+          "x": 142.1661,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.9963,
+          "x": 142.402,
+          "y": 99.0028,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.2262,
+          "x": 142.6319,
+          "y": 99.0029,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.4556,
+          "x": 142.8614,
+          "y": 99.0038,
+          "z": 1.5825,
+          "w": 0.3022,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.6929,
+          "x": 143.0983,
+          "y": 99.0155,
+          "z": 1.5825,
+          "w": 0.3005,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.9382,
+          "x": 143.3341,
+          "y": 99.0832,
+          "z": 1.5825,
+          "w": 0.3058,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 10.218,
+          "x": 143.5317,
+          "y": 99.2813,
+          "z": 1.5825,
+          "w": 0.5336,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 10.5915,
+          "x": 143.6505,
+          "y": 99.6354,
+          "z": 1.5825,
+          "w": 0.5999,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 11.045,
+          "x": 143.6947,
+          "y": 100.0867,
+          "z": 1.5825,
+          "w": 0.6033,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 11.5217,
+          "x": 143.7035,
+          "y": 100.5634,
+          "z": 1.5825,
+          "w": 0.6038,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 12.0151,
+          "x": 143.6979,
+          "y": 101.0567,
+          "z": 1.5825,
+          "w": 0.6036,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 12.5867,
+          "x": 143.6654,
+          "y": 101.6274,
+          "z": 1.5825,
+          "w": 0.6032,
+          "seg": 2,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 13.2624,
+          "x": 143.6,
+          "y": 102.3,
+          "z": 1.5825,
+          "w": 1.1,
+          "seg": 3,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.2624,
+          "x": 143.6,
+          "y": 105.3,
+          "z": 1.5825,
+          "w": 1.1,
+          "seg": 4,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.5074,
+          "x": 142.4126,
+          "y": 105.6739,
+          "z": 1.5825,
+          "w": 0.2918,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.1829,
+          "x": 141.777,
+          "y": 105.9029,
+          "z": 1.5825,
+          "w": 0.3425,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.4053,
+          "x": 141.5844,
+          "y": 106.014,
+          "z": 1.5825,
+          "w": 0.3692,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.5198,
+          "x": 141.5033,
+          "y": 106.0948,
+          "z": 1.5825,
+          "w": 0.3757,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.6361,
+          "x": 141.4213,
+          "y": 106.1773,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.7537,
+          "x": 141.3386,
+          "y": 106.261,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.8708,
+          "x": 141.2541,
+          "y": 106.3421,
+          "z": 1.5825,
+          "w": 0.3814,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.9888,
+          "x": 141.1665,
+          "y": 106.4211,
+          "z": 1.5825,
+          "w": 0.3657,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.1072,
+          "x": 141.0769,
+          "y": 106.4984,
+          "z": 1.5825,
+          "w": 0.3843,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.2231,
+          "x": 140.9812,
+          "y": 106.564,
+          "z": 1.5825,
+          "w": 0.3788,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.3396,
+          "x": 140.8732,
+          "y": 106.6076,
+          "z": 1.5825,
+          "w": 0.3992,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.4609,
+          "x": 140.7545,
+          "y": 106.6324,
+          "z": 1.5825,
+          "w": 0.3939,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.5855,
+          "x": 140.6306,
+          "y": 106.645,
+          "z": 1.5825,
+          "w": 0.4025,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.7103,
+          "x": 140.5059,
+          "y": 106.651,
+          "z": 1.5825,
+          "w": 0.3819,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.8328,
+          "x": 140.3834,
+          "y": 106.6539,
+          "z": 1.5825,
+          "w": 0.4138,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.9532,
+          "x": 140.2631,
+          "y": 106.6495,
+          "z": 1.5825,
+          "w": 0.3916,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.0741,
+          "x": 140.1427,
+          "y": 106.6384,
+          "z": 1.5825,
+          "w": 0.3915,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.1948,
+          "x": 140.0232,
+          "y": 106.6212,
+          "z": 1.5825,
+          "w": 0.3943,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.3133,
+          "x": 139.9103,
+          "y": 106.5853,
+          "z": 1.5825,
+          "w": 0.3889,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.4312,
+          "x": 139.8088,
+          "y": 106.5254,
+          "z": 1.5825,
+          "w": 0.378,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.5495,
+          "x": 139.7166,
+          "y": 106.4511,
+          "z": 1.5825,
+          "w": 0.3837,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.6682,
+          "x": 139.6292,
+          "y": 106.3708,
+          "z": 1.5825,
+          "w": 0.3758,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.7852,
+          "x": 139.545,
+          "y": 106.2897,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.9001,
+          "x": 139.463,
+          "y": 106.2091,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.0161,
+          "x": 139.3806,
+          "y": 106.1275,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.132,
+          "x": 139.2985,
+          "y": 106.0457,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.2468,
+          "x": 139.2171,
+          "y": 105.9647,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.3632,
+          "x": 139.1349,
+          "y": 105.8823,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.4808,
+          "x": 139.052,
+          "y": 105.799,
+          "z": 1.5825,
+          "w": 0.3755,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.6366,
+          "x": 138.9492,
+          "y": 105.6819,
+          "z": 1.5825,
+          "w": 0.3716,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.9416,
+          "x": 138.7853,
+          "y": 105.4246,
+          "z": 1.5825,
+          "w": 0.3335,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 22.4533,
+          "x": 138.5686,
+          "y": 104.9611,
+          "z": 1.5825,
+          "w": 0.4365,
+          "seg": 4,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 23.0854,
+          "x": 138.35,
+          "y": 104.368,
+          "z": 1.5825,
+          "w": 1.0,
+          "seg": 5,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 24.9854,
+          "x": 140.25,
+          "y": 104.368,
+          "z": 1.5825,
+          "w": 1.0,
+          "seg": 6,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.0512,
+          "x": 140.3055,
+          "y": 104.4035,
+          "z": 1.5825,
+          "w": 1.7211,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.1039,
+          "x": 140.3291,
+          "y": 104.3564,
+          "z": 1.5825,
+          "w": 2.2659,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.1523,
+          "x": 140.3411,
+          "y": 104.3739,
+          "z": 1.539,
+          "w": 2.1879,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.4284,
+          "x": 140.3581,
+          "y": 104.6167,
+          "z": 1.4086,
+          "w": 2.2328,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.5984,
+          "x": 140.3705,
+          "y": 104.7622,
+          "z": 1.3216,
+          "w": 1.417,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.8958,
+          "x": 140.3751,
+          "y": 104.4779,
+          "z": 1.4086,
+          "w": 2.3199,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 26.3074,
+          "x": 140.3945,
+          "y": 104.0879,
+          "z": 1.539,
+          "w": 2.4145,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 26.4879,
+          "x": 140.4496,
+          "y": 103.9217,
+          "z": 1.5825,
+          "w": 2.5656,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 26.5719,
+          "x": 140.5005,
+          "y": 103.8549,
+          "z": 1.5825,
+          "w": 3.87,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 26.7364,
+          "x": 140.4934,
+          "y": 103.6905,
+          "z": 1.5825,
+          "w": 2.5396,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 27.063,
+          "x": 140.4606,
+          "y": 103.3663,
+          "z": 1.5594,
+          "w": 3.0048,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 27.3734,
+          "x": 140.4865,
+          "y": 103.0692,
+          "z": 1.4735,
+          "w": 2.88,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 27.5412,
+          "x": 140.557,
+          "y": 102.9683,
+          "z": 1.3594,
+          "w": 5.5896,
+          "seg": 6,
+          "shares": [
+            0.8376,
+            0.1624
+          ]
+        },
+        {
+          "s": 27.6658,
+          "x": 140.5599,
+          "y": 102.8625,
+          "z": 1.2937,
+          "w": 5.1524,
+          "seg": 6,
+          "shares": [
+            0.8573,
+            0.1427
+          ]
+        },
+        {
+          "s": 27.9906,
+          "x": 140.4552,
+          "y": 102.5563,
+          "z": 1.2649,
+          "w": 6.2498,
+          "seg": 6,
+          "shares": [
+            0.8181,
+            0.1819
+          ]
+        },
+        {
+          "s": 28.4343,
+          "x": 140.2617,
+          "y": 102.1577,
+          "z": 1.2446,
+          "w": 6.6491,
+          "seg": 6,
+          "shares": [
+            0.7575,
+            0.2425
+          ]
+        },
+        {
+          "s": 28.8216,
+          "x": 140.0239,
+          "y": 101.8533,
+          "z": 1.2735,
+          "w": 5.3305,
+          "seg": 6,
+          "shares": [
+            0.7743,
+            0.2257
+          ]
+        },
+        {
+          "s": 29.0547,
+          "x": 139.8482,
+          "y": 101.7211,
+          "z": 1.3509,
+          "w": 4.0881,
+          "seg": 6,
+          "shares": [
+            0.8574,
+            0.1426
+          ]
+        },
+        {
+          "s": 29.1151,
+          "x": 139.8125,
+          "y": 101.6889,
+          "z": 1.3875,
+          "w": 3.4937,
+          "seg": 6,
+          "shares": [
+            0.9625,
+            0.0375
+          ]
+        },
+        {
+          "s": 29.2537,
+          "x": 139.9322,
+          "y": 101.6226,
+          "z": 1.3657,
+          "w": 2.1946,
+          "seg": 6,
+          "shares": [
+            0.9936,
+            0.0064
+          ]
+        },
+        {
+          "s": 29.4186,
+          "x": 140.0297,
+          "y": 101.4897,
+          "z": 1.3687,
+          "w": 6.0497,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.6373,
+          "x": 139.8694,
+          "y": 101.344,
+          "z": 1.3984,
+          "w": 2.9195,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.8983,
+          "x": 139.6538,
+          "y": 101.1999,
+          "z": 1.4279,
+          "w": 3.8268,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.0616,
+          "x": 139.6554,
+          "y": 101.0497,
+          "z": 1.4919,
+          "w": 4.5834,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.2308,
+          "x": 139.6734,
+          "y": 100.8958,
+          "z": 1.5598,
+          "w": 4.5165,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.4858,
+          "x": 139.4825,
+          "y": 100.7282,
+          "z": 1.5825,
+          "w": 3.7861,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.8411,
+          "x": 139.1729,
+          "y": 100.554,
+          "z": 1.5825,
+          "w": 3.1069,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.1347,
+          "x": 138.9163,
+          "y": 100.4112,
+          "z": 1.5825,
+          "w": 2.6868,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.3033,
+          "x": 138.7772,
+          "y": 100.316,
+          "z": 1.5825,
+          "w": 2.592,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.4012,
+          "x": 138.711,
+          "y": 100.244,
+          "z": 1.5825,
+          "w": 2.6255,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.4897,
+          "x": 138.681,
+          "y": 100.1607,
+          "z": 1.5825,
+          "w": 2.1829,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.6381,
+          "x": 138.7313,
+          "y": 100.0211,
+          "z": 1.5825,
+          "w": 1.5156,
+          "seg": 6,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 31.8988,
+          "x": 138.883,
+          "y": 99.809,
+          "z": 1.5825,
+          "w": 0.9194,
+          "seg": 7,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    "stats": {
+      "method": "direct (SuperLU)",
+      "unknowns": 374526,
+      "seconds": 1.814,
+      "residual": 4.348521542851813e-12,
+      "cell_mm": 0.04903220648917946
+    },
+    "current_a": 0.5,
+    "total_copper_r_mohm": 18.443870801249787,
+    "copper_loss_mw": 4.610967700312447,
+    "segments": [
+      {
+        "index": 0,
+        "kind": "copper",
+        "net": "VBUS",
+        "refs": [],
+        "label": "C13.1|C14.1|C15.1 \u2192 U4.3",
+        "r_mohm": 0.5973088364329644,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 1,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "U4"
+        ],
+        "label": "U4.3 \u2192 U4.2",
+        "r_mohm": null,
+        "is_source": true,
+        "branches": [
+          {
+            "ref": "U4",
+            "current_a": 0.49999999999996464,
+            "share": 0.9999999999999293
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "kind": "copper",
+        "net": "SW_NODE",
+        "refs": [],
+        "label": "U4.2 \u2192 L1.1",
+        "r_mohm": 12.474606764600841,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 3,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "L1"
+        ],
+        "label": "L1.1 \u2192 L1.2",
+        "r_mohm": null,
+        "is_source": false,
+        "branches": [
+          {
+            "ref": "L1",
+            "current_a": 0.5000000000039017,
+            "share": 1.0000000000078033
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "kind": "copper",
+        "net": "+3V3",
+        "refs": [],
+        "label": "L1.2 \u2192 C17.1|C18.1",
+        "r_mohm": 4.9122575003650955,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 5,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "C17",
+          "C18"
+        ],
+        "label": "C17.1|C18.1 \u2192 C17.2|C18.2",
+        "r_mohm": null,
+        "is_source": false,
+        "branches": [
+          {
+            "ref": "C17",
+            "current_a": 0.1454915186329426,
+            "share": 0.2909830372658852
+          },
+          {
+            "ref": "C18",
+            "current_a": 0.35450848137048674,
+            "share": 0.7090169627409735
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "kind": "copper",
+        "net": "GND",
+        "refs": [],
+        "label": "C17.2|C18.2 \u2192 C13.2|C14.2|C15.2",
+        "r_mohm": 0.45969769985088366,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 7,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "C13",
+          "C14",
+          "C15"
+        ],
+        "label": "C13.2|C14.2|C15.2 \u2192 C13.1|C14.1|C15.1",
+        "r_mohm": null,
+        "is_source": false,
+        "branches": [
+          {
+            "ref": "C13",
+            "current_a": 0.07457434727007169,
+            "share": 0.14914869454014337
+          },
+          {
+            "ref": "C14",
+            "current_a": 0.022625315321525855,
+            "share": 0.04525063064305171
+          },
+          {
+            "ref": "C15",
+            "current_a": 0.4028003374005521,
+            "share": 0.8056006748011042
+          }
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "label": "via517",
+        "kind": "via",
+        "x": 140.35,
+        "y": 106.0,
+        "net": "GND",
+        "current_a": 0.07249777231589408,
+        "share": 0.14499554463178815
+      },
+      {
+        "label": "via486",
+        "kind": "via",
+        "x": 138.45,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.04157465812789864,
+        "share": 0.08314931625579727
+      },
+      {
+        "label": "via294",
+        "kind": "via",
+        "x": 142.25,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.030797337183217803,
+        "share": 0.061594674366435606
+      },
+      {
+        "label": "via312",
+        "kind": "via",
+        "x": 140.2,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.025341117800994028,
+        "share": 0.050682235601988056
+      },
+      {
+        "label": "via180",
+        "kind": "via",
+        "x": 137.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.0217920647221344,
+        "share": 0.0435841294442688
+      },
+      {
+        "label": "via93",
+        "kind": "via",
+        "x": 141.5,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.018137955818013862,
+        "share": 0.036275911636027725
+      },
+      {
+        "label": "via320",
+        "kind": "via",
+        "x": 143.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.012441633646940972,
+        "share": 0.024883267293881944
+      },
+      {
+        "label": "via295",
+        "kind": "via",
+        "x": 134.95,
+        "y": 102.45,
+        "net": "GND",
+        "current_a": 0.010563218428655704,
+        "share": 0.021126436857311408
+      },
+      {
+        "label": "via439",
+        "kind": "via",
+        "x": 140.05,
+        "y": 101.9,
+        "net": "GND",
+        "current_a": 0.006306327352627514,
+        "share": 0.012612654705255027
+      },
+      {
+        "label": "via274",
+        "kind": "via",
+        "x": 144.7,
+        "y": 103.35,
+        "net": "GND",
+        "current_a": 0.006247064930033531,
+        "share": 0.012494129860067062
+      },
+      {
+        "label": "via102",
+        "kind": "via",
+        "x": 146.0,
+        "y": 102.0,
+        "net": "GND",
+        "current_a": 0.003446174700131805,
+        "share": 0.00689234940026361
+      },
+      {
+        "label": "via246",
+        "kind": "via",
+        "x": 146.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.003217360786783464,
+        "share": 0.006434721573566928
+      },
+      {
+        "label": "via238",
+        "kind": "via",
+        "x": 138.5,
+        "y": 96.5,
+        "net": "GND",
+        "current_a": 0.003035652756222096,
+        "share": 0.006071305512444192
+      },
+      {
+        "label": "via448",
+        "kind": "via",
+        "x": 129.3,
+        "y": 103.45,
+        "net": "GND",
+        "current_a": 0.0024737019440214565,
+        "share": 0.004947403888042913
+      },
+      {
+        "label": "via525",
+        "kind": "via",
+        "x": 132.75,
+        "y": 100.3,
+        "net": "GND",
+        "current_a": 0.0024737019439642254,
+        "share": 0.004947403887928451
+      },
+      {
+        "label": "via419",
+        "kind": "via",
+        "x": 134.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0018788141642431145,
+        "share": 0.003757628328486229
+      },
+      {
+        "label": "via361",
+        "kind": "via",
+        "x": 134.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0017196494196691503,
+        "share": 0.0034392988393383006
+      },
+      {
+        "label": "via380",
+        "kind": "via",
+        "x": 146.0,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.0016365347734200047,
+        "share": 0.0032730695468400095
+      },
+      {
+        "label": "via452",
+        "kind": "via",
+        "x": 130.199999,
+        "y": 104.9,
+        "net": "GND",
+        "current_a": 0.001590608967521087,
+        "share": 0.003181217935042174
+      },
+      {
+        "label": "via504",
+        "kind": "via",
+        "x": 147.5,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.001098701046245616,
+        "share": 0.002197402092491232
+      },
+      {
+        "label": "via150",
+        "kind": "via",
+        "x": 148.4,
+        "y": 104.7,
+        "net": "GND",
+        "current_a": 0.001021572746631157,
+        "share": 0.002043145493262314
+      },
+      {
+        "label": "via100",
+        "kind": "via",
+        "x": 146.0,
+        "y": 99.0,
+        "net": "GND",
+        "current_a": 0.0009275736716613073,
+        "share": 0.0018551473433226146
+      },
+      {
+        "label": "via166",
+        "kind": "via",
+        "x": 130.4,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 0.0008830929765634941,
+        "share": 0.0017661859531269881
+      },
+      {
+        "label": "via303",
+        "kind": "via",
+        "x": 135.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0006877401491853594,
+        "share": 0.0013754802983707189
+      },
+      {
+        "label": "via438",
+        "kind": "via",
+        "x": 130.55,
+        "y": 98.9,
+        "net": "GND",
+        "current_a": 0.0006323959529028851,
+        "share": 0.0012647919058057702
+      },
+      {
+        "label": "via501",
+        "kind": "via",
+        "x": 146.0,
+        "y": 106.5,
+        "net": "GND",
+        "current_a": 0.000604081323100643,
+        "share": 0.001208162646201286
+      },
+      {
+        "label": "via191",
+        "kind": "via",
+        "x": 131.0,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.0004918353912851489,
+        "share": 0.0009836707825702977
+      },
+      {
+        "label": "via149",
+        "kind": "via",
+        "x": 135.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0004418062393722631,
+        "share": 0.0008836124787445262
+      },
+      {
+        "label": "via451",
+        "kind": "via",
+        "x": 143.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.000436945670278435,
+        "share": 0.00087389134055687
+      },
+      {
+        "label": "via487",
+        "kind": "via",
+        "x": 146.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00043681606090803597,
+        "share": 0.0008736321218160719
+      },
+      {
+        "label": "via133",
+        "kind": "via",
+        "x": 144.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00043111173932068467,
+        "share": 0.0008622234786413693
+      },
+      {
+        "label": "via310",
+        "kind": "via",
+        "x": 136.1,
+        "y": 94.7,
+        "net": "GND",
+        "current_a": 0.0003933675631942597,
+        "share": 0.0007867351263885194
+      },
+      {
+        "label": "via119",
+        "kind": "via",
+        "x": 127.6,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.0003873575709460524,
+        "share": 0.0007747151418921048
+      },
+      {
+        "label": "via305",
+        "kind": "via",
+        "x": 147.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0003775621387746431,
+        "share": 0.0007551242775492862
+      },
+      {
+        "label": "via540",
+        "kind": "via",
+        "x": 148.4,
+        "y": 99.7,
+        "net": "GND",
+        "current_a": 0.00036414063222785394,
+        "share": 0.0007282812644557079
+      },
+      {
+        "label": "via66",
+        "kind": "via",
+        "x": 137.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00033978062623813793,
+        "share": 0.0006795612524762759
+      },
+      {
+        "label": "via92",
+        "kind": "via",
+        "x": 135.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.0003258394091695087,
+        "share": 0.0006516788183390174
+      },
+      {
+        "label": "via168",
+        "kind": "via",
+        "x": 137.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.0003139087682862984,
+        "share": 0.0006278175365725968
+      },
+      {
+        "label": "via179",
+        "kind": "via",
+        "x": 135.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00030588889493248417,
+        "share": 0.0006117777898649683
+      },
+      {
+        "label": "via324",
+        "kind": "via",
+        "x": 138.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.0003033664954187875,
+        "share": 0.000606732990837575
+      },
+      {
+        "label": "via113",
+        "kind": "via",
+        "x": 129.5,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.0002971691950199875,
+        "share": 0.000594338390039975
+      },
+      {
+        "label": "via278",
+        "kind": "via",
+        "x": 138.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00028483347750262724,
+        "share": 0.0005696669550052545
+      },
+      {
+        "label": "via447",
+        "kind": "via",
+        "x": 135.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00026178097120184446,
+        "share": 0.0005235619424036889
+      },
+      {
+        "label": "via184",
+        "kind": "via",
+        "x": 137.0,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.0002544329617114571,
+        "share": 0.0005088659234229143
+      },
+      {
+        "label": "via520",
+        "kind": "via",
+        "x": 144.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.0002487130535350183,
+        "share": 0.0004974261070700366
+      },
+      {
+        "label": "via65",
+        "kind": "via",
+        "x": 140.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00024868152873424,
+        "share": 0.00049736305746848
+      },
+      {
+        "label": "via237",
+        "kind": "via",
+        "x": 141.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0002390242017755748,
+        "share": 0.0004780484035511496
+      },
+      {
+        "label": "via197",
+        "kind": "via",
+        "x": 137.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00023538049293602575,
+        "share": 0.0004707609858720515
+      },
+      {
+        "label": "via385",
+        "kind": "via",
+        "x": 129.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00023392891751748292,
+        "share": 0.00046785783503496583
+      },
+      {
+        "label": "via64",
+        "kind": "via",
+        "x": 143.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0002283868034262241,
+        "share": 0.0004567736068524482
+      },
+      {
+        "label": "via194",
+        "kind": "via",
+        "x": 146.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00022722605067523928,
+        "share": 0.00045445210135047857
+      },
+      {
+        "label": "via269",
+        "kind": "via",
+        "x": 128.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00022554517376703587,
+        "share": 0.00045109034753407174
+      },
+      {
+        "label": "via493",
+        "kind": "via",
+        "x": 144.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0002227376115589813,
+        "share": 0.0004454752231179626
+      },
+      {
+        "label": "via389",
+        "kind": "via",
+        "x": 135.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.0002183306397876291,
+        "share": 0.0004366612795752582
+      },
+      {
+        "label": "via372",
+        "kind": "via",
+        "x": 146.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.0002124327973621331,
+        "share": 0.0004248655947242662
+      },
+      {
+        "label": "via314",
+        "kind": "via",
+        "x": 129.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00021145252344640313,
+        "share": 0.00042290504689280627
+      },
+      {
+        "label": "via97",
+        "kind": "via",
+        "x": 137.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00020670862913667906,
+        "share": 0.0004134172582733581
+      },
+      {
+        "label": "via543",
+        "kind": "via",
+        "x": 138.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0001999170745241483,
+        "share": 0.0003998341490482966
+      },
+      {
+        "label": "via77",
+        "kind": "via",
+        "x": 144.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00018816707464212488,
+        "share": 0.00037633414928424976
+      },
+      {
+        "label": "via511",
+        "kind": "via",
+        "x": 138.7,
+        "y": 112.55,
+        "net": "GND",
+        "current_a": 0.0001851936391089997,
+        "share": 0.0003703872782179994
+      },
+      {
+        "label": "via287",
+        "kind": "via",
+        "x": 129.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00018243460030678514,
+        "share": 0.0003648692006135703
+      },
+      {
+        "label": "via106",
+        "kind": "via",
+        "x": 140.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00018156646079569135,
+        "share": 0.0003631329215913827
+      },
+      {
+        "label": "via406",
+        "kind": "via",
+        "x": 140.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00015938198378139603,
+        "share": 0.00031876396756279205
+      },
+      {
+        "label": "via115",
+        "kind": "via",
+        "x": 128.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.00014946589965054953,
+        "share": 0.00029893179930109905
+      },
+      {
+        "label": "via348",
+        "kind": "via",
+        "x": 141.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.0001458151955418689,
+        "share": 0.0002916303910837378
+      },
+      {
+        "label": "via409",
+        "kind": "via",
+        "x": 137.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0001414934864106244,
+        "share": 0.0002829869728212488
+      },
+      {
+        "label": "via107",
+        "kind": "via",
+        "x": 141.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00013991238208275843,
+        "share": 0.00027982476416551686
+      },
+      {
+        "label": "via462",
+        "kind": "via",
+        "x": 146.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00013627496913001417,
+        "share": 0.00027254993826002834
+      },
+      {
+        "label": "via445",
+        "kind": "via",
+        "x": 138.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.0001359048068306639,
+        "share": 0.0002718096136613278
+      },
+      {
+        "label": "via497",
+        "kind": "via",
+        "x": 128.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0001347375383325871,
+        "share": 0.0002694750766651742
+      },
+      {
+        "label": "via123",
+        "kind": "via",
+        "x": 148.35,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.00013468318992283397,
+        "share": 0.00026936637984566794
+      },
+      {
+        "label": "via276",
+        "kind": "via",
+        "x": 147.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.0001340915954386138,
+        "share": 0.0002681831908772276
+      },
+      {
+        "label": "via241",
+        "kind": "via",
+        "x": 147.5,
+        "y": 100.5,
+        "net": "GND",
+        "current_a": 0.00013158199769502195,
+        "share": 0.0002631639953900439
+      },
+      {
+        "label": "via490",
+        "kind": "via",
+        "x": 143.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00012510253143107808,
+        "share": 0.00025020506286215616
+      },
+      {
+        "label": "via363",
+        "kind": "via",
+        "x": 140.0,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 0.00012393395004176534,
+        "share": 0.0002478679000835307
+      },
+      {
+        "label": "via110",
+        "kind": "via",
+        "x": 131.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00012347778391837705,
+        "share": 0.0002469555678367541
+      },
+      {
+        "label": "via359",
+        "kind": "via",
+        "x": 144.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00012124936657241603,
+        "share": 0.00024249873314483207
+      },
+      {
+        "label": "via330",
+        "kind": "via",
+        "x": 129.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.00011308325296285181,
+        "share": 0.00022616650592570362
+      },
+      {
+        "label": "via362",
+        "kind": "via",
+        "x": 140.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00010209737467860625,
+        "share": 0.0002041947493572125
+      },
+      {
+        "label": "via463",
+        "kind": "via",
+        "x": 141.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00010209737457529222,
+        "share": 0.00020419474915058444
+      },
+      {
+        "label": "via321",
+        "kind": "via",
+        "x": 128.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 9.896176150210286e-05,
+        "share": 0.00019792352300420572
+      },
+      {
+        "label": "via494",
+        "kind": "via",
+        "x": 149.35,
+        "y": 110.75,
+        "net": "GND",
+        "current_a": 9.011531438550145e-05,
+        "share": 0.0001802306287710029
+      },
+      {
+        "label": "via388",
+        "kind": "via",
+        "x": 128.65,
+        "y": 106.4,
+        "net": "GND",
+        "current_a": 8.629391718166794e-05,
+        "share": 0.0001725878343633359
+      },
+      {
+        "label": "via210",
+        "kind": "via",
+        "x": 129.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 8.576879685243581e-05,
+        "share": 0.00017153759370487162
+      },
+      {
+        "label": "via547",
+        "kind": "via",
+        "x": 141.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 8.484895391197382e-05,
+        "share": 0.00016969790782394765
+      },
+      {
+        "label": "via427",
+        "kind": "via",
+        "x": 147.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 7.715385984496432e-05,
+        "share": 0.00015430771968992865
+      },
+      {
+        "label": "via471",
+        "kind": "via",
+        "x": 143.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 7.551052722788387e-05,
+        "share": 0.00015102105445576774
+      },
+      {
+        "label": "via453",
+        "kind": "via",
+        "x": 146.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 7.169932590737453e-05,
+        "share": 0.00014339865181474905
+      },
+      {
+        "label": "via332",
+        "kind": "via",
+        "x": 144.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 6.818573318496754e-05,
+        "share": 0.0001363714663699351
+      },
+      {
+        "label": "via338",
+        "kind": "via",
+        "x": 126.85,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 6.752428030056439e-05,
+        "share": 0.00013504856060112878
+      },
+      {
+        "label": "via186",
+        "kind": "via",
+        "x": 131.25,
+        "y": 89.25,
+        "net": "GND",
+        "current_a": 5.0358146437788024e-05,
+        "share": 0.00010071629287557605
+      },
+      {
+        "label": "via519",
+        "kind": "via",
+        "x": 147.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 4.7052066483333036e-05,
+        "share": 9.410413296666607e-05
+      },
+      {
+        "label": "via232",
+        "kind": "via",
+        "x": 143.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 4.4192679560524816e-05,
+        "share": 8.838535912104963e-05
+      },
+      {
+        "label": "via236",
+        "kind": "via",
+        "x": 146.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 4.1413296084009135e-05,
+        "share": 8.282659216801827e-05
+      },
+      {
+        "label": "via255",
+        "kind": "via",
+        "x": 144.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 4.0133559363038165e-05,
+        "share": 8.026711872607633e-05
+      },
+      {
+        "label": "via245",
+        "kind": "via",
+        "x": 147.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 3.835177782432332e-05,
+        "share": 7.670355564864664e-05
+      },
+      {
+        "label": "via137",
+        "kind": "via",
+        "x": 147.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 3.4722985286080484e-05,
+        "share": 6.944597057216097e-05
+      },
+      {
+        "label": "via234",
+        "kind": "via",
+        "x": 146.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 2.9207112227565525e-05,
+        "share": 5.841422445513105e-05
+      },
+      {
+        "label": "via163",
+        "kind": "via",
+        "x": 143.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 2.8248373367272024e-05,
+        "share": 5.649674673454405e-05
+      },
+      {
+        "label": "via79",
+        "kind": "via",
+        "x": 144.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 2.766996827214442e-05,
+        "share": 5.533993654428884e-05
+      },
+      {
+        "label": "via125",
+        "kind": "via",
+        "x": 131.25,
+        "y": 90.2,
+        "net": "GND",
+        "current_a": 2.6847394565305127e-05,
+        "share": 5.3694789130610254e-05
+      },
+      {
+        "label": "via143",
+        "kind": "via",
+        "x": 136.7,
+        "y": 90.25,
+        "net": "GND",
+        "current_a": 1.977527990993879e-05,
+        "share": 3.955055981987758e-05
+      },
+      {
+        "label": "via280",
+        "kind": "via",
+        "x": 128.65,
+        "y": 107.4,
+        "net": "GND",
+        "current_a": 1.8769636877588745e-05,
+        "share": 3.753927375517749e-05
+      },
+      {
+        "label": "via399",
+        "kind": "via",
+        "x": 147.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 1.7701633299433943e-05,
+        "share": 3.5403266598867887e-05
+      },
+      {
+        "label": "via286",
+        "kind": "via",
+        "x": 146.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 1.1206000680318319e-05,
+        "share": 2.2412001360636638e-05
+      },
+      {
+        "label": "via473",
+        "kind": "via",
+        "x": 147.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 9.391373977889963e-06,
+        "share": 1.8782747955779927e-05
+      },
+      {
+        "label": "via101",
+        "kind": "via",
+        "x": 143.85,
+        "y": 113.9,
+        "net": "GND",
+        "current_a": 9.189541777104302e-06,
+        "share": 1.8379083554208604e-05
+      }
+    ],
+    "layers": [
+      {
+        "name": "F.Cu",
+        "max_j_a_mm2": 55.603354043034344,
+        "has_current": true
+      },
+      {
+        "name": "B.Cu",
+        "max_j_a_mm2": 1.5843577481545965,
+        "has_current": true
+      }
+    ]
+  },
+  "off": {
+    "mode": "dc",
+    "loop": {
+      "name": "off",
+      "pads": "U4.1 U4.2 L1.1 L1.2 C17.1|C18.1 C17.2|C18.2",
+      "components": {}
+    },
+    "settings": {
+      "sigma_s_per_m": 58000000.0,
+      "plating_um": 25.0,
+      "cell_mm": null,
+      "target_cells": 400000,
+      "min_cell_mm": 0.02,
+      "max_cell_mm": 0.25,
+      "supersample": 4,
+      "current_a": 0.5,
+      "source_ref": null,
+      "direct_max_unknowns": 1000000,
+      "window_margin_mm": 10.0
+    },
+    "assumptions": [
+      {
+        "name": "Mode",
+        "text": "DC resistive current spreading (Laplace equation in each copper layer). Not a field solver: no inductance-driven current crowding, no skin or proximity effect."
+      },
+      {
+        "name": "Copper conductivity",
+        "text": "\u03c3 = 5.8e+07 S/m (\u03c1 = 1.72 \u00b5\u03a9\u00b7cm), uniform, temperature rise ignored."
+      },
+      {
+        "name": "Copper thickness",
+        "text": "from the board stackup (35 \u00b5m where missing); current uniform through the foil thickness; plating on outer layers not added."
+      },
+      {
+        "name": "Via / PTH barrels",
+        "text": "resistor \u03c1\u00b7\u0394z / (\u03c0(r\u00b2 \u2212 (r \u2212 t)\u00b2)) with r = drill/2 and plating t = 25 \u00b5m, between copper layer centres; via pads equipotential on each layer."
+      },
+      {
+        "name": "Pads",
+        "text": "every loop pad is an equipotential terminal (ideal solder/lead contact); through-hole loop pads tie all their layers together (component lead in the barrel)."
+      },
+      {
+        "name": "Components",
+        "text": "ideal internal links between their pads unless an ESR is entered; package inductance does not affect a DC solution."
+      },
+      {
+        "name": "Parallel components",
+        "text": "at DC the current split between parallel branches is set by copper resistance only (at switching frequencies inductance dominates the split)."
+      },
+      {
+        "name": "Return currents",
+        "text": "at DC, plane currents spread along the lowest-resistance path; at high frequency they concentrate under the forward path. DC loop sizes are therefore pessimistic for plane returns \u2014 use them to compare layouts."
+      },
+      {
+        "name": "Discretisation",
+        "text": "uniform raster, cell 0.04903220648917946 mm, copper fill fraction from 4\u00d74 sub-samples per cell; narrow tracks need \u22653 cells across for accurate resistance."
+      },
+      {
+        "name": "Solve window",
+        "text": "copper clipped to the loop pads' bounding box + 10 mm; current that would spread further through planes is forced to stay inside, which slightly raises plane resistance (check by increasing the margin)"
+      },
+      {
+        "name": "Loop current",
+        "text": "0.5 A (all DC results scale linearly)."
+      },
+      {
+        "name": "Loop path",
+        "text": "current-weighted centroid of the DC current along equipotential levels of each copper segment (x, y and layer height), straight lines through components at copper height; parallel branches are merged into their current-weighted centroid."
+      },
+      {
+        "name": "Loop inductance",
+        "text": "external (high-frequency) inductance of that path treated as one conductor whose equivalent radius is 0.2235\u00b7(w + t), w = the current's spread around the path (\u221a12\u00b7\u03c3). Package inductance is added only where entered. Because DC return current spreads wider and deeper than HF current, the path \u2014 and so area and L \u2014 is a pessimistic estimate for plane returns: compare layouts, don't sign off on it."
+      },
+      {
+        "name": "Loop area",
+        "text": "top view: projection of the path with self-crossing lobes summed; vertical: in-plane part of the vector area, i.e. the loop the current closes through the stackup."
+      }
+    ],
+    "warnings": [],
+    "geometry": {
+      "length_mm": 31.092053642159982,
+      "area_top_mm2": 32.684002728879754,
+      "area_vertical_mm2": 0.844594523904037,
+      "area_vector_mm2": 32.69491358439766,
+      "l_geom_nh": 14.073369722800496,
+      "l_pkg_nh": 0.0,
+      "l_total_nh": 14.073369722800496,
+      "segments": [
+        {
+          "index": 0,
+          "length_mm": 0.9500000000000028,
+          "l_nh": 0.4113588606770511,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 1,
+          "length_mm": 9.930664855885578,
+          "l_nh": 6.401902023315238,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 2,
+          "length_mm": 3.0,
+          "l_nh": 1.473102284460203,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 3,
+          "length_mm": 7.218338034692065,
+          "l_nh": 4.483989602827695,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 4,
+          "length_mm": 1.8999999999999773,
+          "l_nh": 0.4160545506543792,
+          "l_pkg_nh": 0.0
+        },
+        {
+          "index": 5,
+          "length_mm": 8.093050751582355,
+          "l_nh": 0.8869624008659283,
+          "l_pkg_nh": 0.0
+        }
+      ],
+      "layers": [
+        {
+          "name": "F.Cu",
+          "z_mm": 1.5825
+        },
+        {
+          "name": "B.Cu",
+          "z_mm": 0.0175
+        }
+      ],
+      "path": [
+        {
+          "s": 0.0,
+          "x": 136.7375,
+          "y": 99.95,
+          "z": 1.5825,
+          "w": 0.6,
+          "seg": 0,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 0.95,
+          "x": 136.7375,
+          "y": 99.0,
+          "z": 1.5825,
+          "w": 0.6,
+          "seg": 1,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.5236,
+          "x": 137.3111,
+          "y": 99.0017,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 1.9249,
+          "x": 137.7124,
+          "y": 99.0026,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 2.1866,
+          "x": 137.9741,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 2.4162,
+          "x": 138.2037,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 2.6521,
+          "x": 138.4396,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 2.8881,
+          "x": 138.6756,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.1179,
+          "x": 138.9054,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.3478,
+          "x": 139.1353,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.5837,
+          "x": 139.3712,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 3.8197,
+          "x": 139.6072,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.0496,
+          "x": 139.837,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.2794,
+          "x": 140.0669,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.5154,
+          "x": 140.3029,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.7513,
+          "x": 140.5388,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 4.9812,
+          "x": 140.7687,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.211,
+          "x": 140.9985,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.447,
+          "x": 141.2345,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.6829,
+          "x": 141.4704,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 5.9128,
+          "x": 141.7003,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.1426,
+          "x": 141.9301,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.3786,
+          "x": 142.1661,
+          "y": 99.0027,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.6145,
+          "x": 142.402,
+          "y": 99.0028,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 6.8444,
+          "x": 142.6319,
+          "y": 99.0029,
+          "z": 1.5825,
+          "w": 0.3023,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.0739,
+          "x": 142.8614,
+          "y": 99.0038,
+          "z": 1.5825,
+          "w": 0.3022,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.3111,
+          "x": 143.0983,
+          "y": 99.0155,
+          "z": 1.5825,
+          "w": 0.3005,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.5564,
+          "x": 143.3341,
+          "y": 99.0832,
+          "z": 1.5825,
+          "w": 0.3058,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 7.8362,
+          "x": 143.5317,
+          "y": 99.2813,
+          "z": 1.5825,
+          "w": 0.5336,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.2097,
+          "x": 143.6505,
+          "y": 99.6354,
+          "z": 1.5825,
+          "w": 0.5999,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 8.6632,
+          "x": 143.6947,
+          "y": 100.0867,
+          "z": 1.5825,
+          "w": 0.6033,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.1399,
+          "x": 143.7035,
+          "y": 100.5634,
+          "z": 1.5825,
+          "w": 0.6038,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 9.6333,
+          "x": 143.6979,
+          "y": 101.0567,
+          "z": 1.5825,
+          "w": 0.6036,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 10.2049,
+          "x": 143.6654,
+          "y": 101.6274,
+          "z": 1.5825,
+          "w": 0.6032,
+          "seg": 1,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 10.8807,
+          "x": 143.6,
+          "y": 102.3,
+          "z": 1.5825,
+          "w": 1.1,
+          "seg": 2,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 13.8807,
+          "x": 143.6,
+          "y": 105.3,
+          "z": 1.5825,
+          "w": 1.1,
+          "seg": 3,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 15.1276,
+          "x": 142.4109,
+          "y": 105.6755,
+          "z": 1.5825,
+          "w": 0.2838,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 15.8042,
+          "x": 141.7746,
+          "y": 105.9054,
+          "z": 1.5825,
+          "w": 0.3513,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.0295,
+          "x": 141.5799,
+          "y": 106.0187,
+          "z": 1.5825,
+          "w": 0.3694,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.1485,
+          "x": 141.4955,
+          "y": 106.1026,
+          "z": 1.5825,
+          "w": 0.3758,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.2652,
+          "x": 141.4126,
+          "y": 106.1848,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.3801,
+          "x": 141.3306,
+          "y": 106.2653,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.4966,
+          "x": 141.2469,
+          "y": 106.3463,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.6148,
+          "x": 141.161,
+          "y": 106.4275,
+          "z": 1.5825,
+          "w": 0.3754,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.7325,
+          "x": 141.0713,
+          "y": 106.5037,
+          "z": 1.5825,
+          "w": 0.3748,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.8513,
+          "x": 140.9714,
+          "y": 106.5679,
+          "z": 1.5825,
+          "w": 0.3908,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 16.9727,
+          "x": 140.8589,
+          "y": 106.6135,
+          "z": 1.5825,
+          "w": 0.4112,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.0943,
+          "x": 140.7397,
+          "y": 106.6377,
+          "z": 1.5825,
+          "w": 0.3875,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.2148,
+          "x": 140.6194,
+          "y": 106.6457,
+          "z": 1.5825,
+          "w": 0.3981,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.3357,
+          "x": 140.4985,
+          "y": 106.647,
+          "z": 1.5825,
+          "w": 0.3983,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.4585,
+          "x": 140.3757,
+          "y": 106.6474,
+          "z": 1.5825,
+          "w": 0.3983,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.5835,
+          "x": 140.2507,
+          "y": 106.6468,
+          "z": 1.5825,
+          "w": 0.3982,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.7088,
+          "x": 140.1257,
+          "y": 106.6394,
+          "z": 1.5825,
+          "w": 0.4057,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.8314,
+          "x": 140.0054,
+          "y": 106.6157,
+          "z": 1.5825,
+          "w": 0.3995,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 17.9516,
+          "x": 139.8935,
+          "y": 106.5719,
+          "z": 1.5825,
+          "w": 0.3861,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.0706,
+          "x": 139.791,
+          "y": 106.5114,
+          "z": 1.5825,
+          "w": 0.3806,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.1885,
+          "x": 139.6982,
+          "y": 106.4387,
+          "z": 1.5825,
+          "w": 0.3736,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.3062,
+          "x": 139.6123,
+          "y": 106.3581,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.4245,
+          "x": 139.5287,
+          "y": 106.2746,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.541,
+          "x": 139.446,
+          "y": 106.1924,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.6559,
+          "x": 139.3645,
+          "y": 106.1115,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.7729,
+          "x": 139.2816,
+          "y": 106.0289,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 18.8931,
+          "x": 139.1963,
+          "y": 105.9441,
+          "z": 1.5825,
+          "w": 0.376,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.0137,
+          "x": 139.111,
+          "y": 105.8589,
+          "z": 1.5825,
+          "w": 0.3759,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.1315,
+          "x": 139.0277,
+          "y": 105.7757,
+          "z": 1.5825,
+          "w": 0.375,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.2998,
+          "x": 138.9208,
+          "y": 105.6457,
+          "z": 1.5825,
+          "w": 0.3695,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 19.6695,
+          "x": 138.7421,
+          "y": 105.322,
+          "z": 1.5825,
+          "w": 0.329,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 20.3085,
+          "x": 138.5261,
+          "y": 104.7207,
+          "z": 1.5825,
+          "w": 0.6515,
+          "seg": 3,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 21.099,
+          "x": 138.35,
+          "y": 103.95,
+          "z": 1.5825,
+          "w": 1.0,
+          "seg": 4,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 22.999,
+          "x": 140.25,
+          "y": 103.95,
+          "z": 1.5825,
+          "w": 1.0,
+          "seg": 5,
+          "shares": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "s": 23.5197,
+          "x": 140.3285,
+          "y": 104.4431,
+          "z": 1.4347,
+          "w": 2.2569,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 23.7069,
+          "x": 140.3714,
+          "y": 104.6097,
+          "z": 1.3608,
+          "w": 2.2193,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 24.0203,
+          "x": 140.4066,
+          "y": 104.3071,
+          "z": 1.4347,
+          "w": 2.2888,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 24.5114,
+          "x": 140.4538,
+          "y": 103.831,
+          "z": 1.5456,
+          "w": 2.8791,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 24.9725,
+          "x": 140.4775,
+          "y": 103.3711,
+          "z": 1.5688,
+          "w": 3.2356,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.3906,
+          "x": 140.4816,
+          "y": 102.9578,
+          "z": 1.5062,
+          "w": 3.0869,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 25.6635,
+          "x": 140.4941,
+          "y": 102.7126,
+          "z": 1.387,
+          "w": 4.7198,
+          "seg": 5,
+          "shares": [
+            0.9248,
+            0.0752
+          ]
+        },
+        {
+          "s": 25.925,
+          "x": 140.4242,
+          "y": 102.4903,
+          "z": 1.2684,
+          "w": 6.7244,
+          "seg": 5,
+          "shares": [
+            0.7861,
+            0.2139
+          ]
+        },
+        {
+          "s": 26.4118,
+          "x": 140.1716,
+          "y": 102.0776,
+          "z": 1.2153,
+          "w": 7.9542,
+          "seg": 5,
+          "shares": [
+            0.7362,
+            0.2638
+          ]
+        },
+        {
+          "s": 26.9763,
+          "x": 139.8593,
+          "y": 101.6084,
+          "z": 1.2458,
+          "w": 6.5141,
+          "seg": 5,
+          "shares": [
+            0.7757,
+            0.2243
+          ]
+        },
+        {
+          "s": 27.3744,
+          "x": 139.6517,
+          "y": 101.2775,
+          "z": 1.3233,
+          "w": 5.5127,
+          "seg": 5,
+          "shares": [
+            0.9053,
+            0.0947
+          ]
+        },
+        {
+          "s": 27.6262,
+          "x": 139.4379,
+          "y": 101.1495,
+          "z": 1.3596,
+          "w": 2.3096,
+          "seg": 5,
+          "shares": [
+            0.9505,
+            0.0495
+          ]
+        },
+        {
+          "s": 27.9795,
+          "x": 139.0894,
+          "y": 101.1991,
+          "z": 1.3303,
+          "w": 2.1052,
+          "seg": 5,
+          "shares": [
+            0.9436,
+            0.0564
+          ]
+        },
+        {
+          "s": 28.2798,
+          "x": 138.7925,
+          "y": 101.1552,
+          "z": 1.3421,
+          "w": 7.2281,
+          "seg": 5,
+          "shares": [
+            0.9479,
+            0.0521
+          ]
+        },
+        {
+          "s": 28.6303,
+          "x": 138.6931,
+          "y": 100.8317,
+          "z": 1.4329,
+          "w": 1.7066,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 28.9802,
+          "x": 138.6725,
+          "y": 100.492,
+          "z": 1.5141,
+          "w": 5.378,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.1199,
+          "x": 138.6394,
+          "y": 100.3622,
+          "z": 1.5539,
+          "w": 1.8127,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.2234,
+          "x": 138.5384,
+          "y": 100.3557,
+          "z": 1.5754,
+          "w": 3.5776,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.4631,
+          "x": 138.2996,
+          "y": 100.3348,
+          "z": 1.5825,
+          "w": 3.6385,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.7689,
+          "x": 138.0023,
+          "y": 100.2634,
+          "z": 1.5825,
+          "w": 3.3732,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 29.9832,
+          "x": 137.7985,
+          "y": 100.1973,
+          "z": 1.5825,
+          "w": 3.0247,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.0769,
+          "x": 137.71,
+          "y": 100.1661,
+          "z": 1.5825,
+          "w": 2.9693,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.1287,
+          "x": 137.6639,
+          "y": 100.1427,
+          "z": 1.5825,
+          "w": 2.7759,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.1792,
+          "x": 137.6231,
+          "y": 100.113,
+          "z": 1.5825,
+          "w": 2.474,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.2278,
+          "x": 137.5839,
+          "y": 100.0842,
+          "z": 1.5825,
+          "w": 2.3433,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.2771,
+          "x": 137.5391,
+          "y": 100.0637,
+          "z": 1.5825,
+          "w": 2.0038,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.3309,
+          "x": 137.4866,
+          "y": 100.0518,
+          "z": 1.5825,
+          "w": 2.0384,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.3784,
+          "x": 137.4402,
+          "y": 100.0416,
+          "z": 1.5825,
+          "w": 2.0662,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.4124,
+          "x": 137.4089,
+          "y": 100.0282,
+          "z": 1.5825,
+          "w": 1.7514,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.4463,
+          "x": 137.3793,
+          "y": 100.0119,
+          "z": 1.5825,
+          "w": 1.4536,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.5214,
+          "x": 137.3064,
+          "y": 99.9936,
+          "z": 1.5825,
+          "w": 1.2176,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "s": 30.7285,
+          "x": 137.1003,
+          "y": 99.973,
+          "z": 1.5825,
+          "w": 0.9496,
+          "seg": 5,
+          "shares": [
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    "stats": {
+      "method": "direct (SuperLU)",
+      "unknowns": 366274,
+      "seconds": 1.676,
+      "residual": 5.2446935683292395e-12,
+      "cell_mm": 0.04903220648917946
+    },
+    "current_a": 0.5,
+    "total_copper_r_mohm": 18.16615271567873,
+    "copper_loss_mw": 4.541538178919683,
+    "segments": [
+      {
+        "index": 0,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "U4"
+        ],
+        "label": "U4.1 \u2192 U4.2",
+        "r_mohm": null,
+        "is_source": true,
+        "branches": [
+          {
+            "ref": "U4",
+            "current_a": 0.0,
+            "share": 0.0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "kind": "copper",
+        "net": "SW_NODE",
+        "refs": [],
+        "label": "U4.2 \u2192 L1.1",
+        "r_mohm": 12.474606764600692,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 2,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "L1"
+        ],
+        "label": "L1.1 \u2192 L1.2",
+        "r_mohm": null,
+        "is_source": false,
+        "branches": [
+          {
+            "ref": "L1",
+            "current_a": 0.0,
+            "share": 0.0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "kind": "copper",
+        "net": "+3V3",
+        "refs": [],
+        "label": "L1.2 \u2192 C17.1|C18.1",
+        "r_mohm": 4.956864308645212,
+        "is_source": false,
+        "branches": []
+      },
+      {
+        "index": 4,
+        "kind": "component",
+        "net": null,
+        "refs": [
+          "C17",
+          "C18"
+        ],
+        "label": "C17.1|C18.1 \u2192 C17.2|C18.2",
+        "r_mohm": null,
+        "is_source": false,
+        "branches": [
+          {
+            "ref": "C17",
+            "current_a": 0.0,
+            "share": 0.0
+          },
+          {
+            "ref": "C18",
+            "current_a": 0.0,
+            "share": 0.0
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "kind": "copper",
+        "net": "GND",
+        "refs": [],
+        "label": "C17.2|C18.2 \u2192 U4.1",
+        "r_mohm": 0.7346816424328303,
+        "is_source": false,
+        "branches": []
+      }
+    ],
+    "vias": [
+      {
+        "label": "via517",
+        "kind": "via",
+        "x": 140.35,
+        "y": 106.0,
+        "net": "GND",
+        "current_a": 0.07719880247570568,
+        "share": 0.15439760495141136
+      },
+      {
+        "label": "via180",
+        "kind": "via",
+        "x": 137.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.05178529190491367,
+        "share": 0.10357058380982734
+      },
+      {
+        "label": "via486",
+        "kind": "via",
+        "x": 138.45,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.03658615021281838,
+        "share": 0.07317230042563676
+      },
+      {
+        "label": "via295",
+        "kind": "via",
+        "x": 134.95,
+        "y": 102.45,
+        "net": "GND",
+        "current_a": 0.023514362356103467,
+        "share": 0.04702872471220693
+      },
+      {
+        "label": "via93",
+        "kind": "via",
+        "x": 141.5,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.021526158815682116,
+        "share": 0.04305231763136423
+      },
+      {
+        "label": "via294",
+        "kind": "via",
+        "x": 142.25,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.02099493065028718,
+        "share": 0.04198986130057436
+      },
+      {
+        "label": "via312",
+        "kind": "via",
+        "x": 140.2,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.017076123866421256,
+        "share": 0.03415224773284251
+      },
+      {
+        "label": "via320",
+        "kind": "via",
+        "x": 143.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.014220803714276881,
+        "share": 0.028441607428553763
+      },
+      {
+        "label": "via439",
+        "kind": "via",
+        "x": 140.05,
+        "y": 101.9,
+        "net": "GND",
+        "current_a": 0.012403042876532268,
+        "share": 0.024806085753064536
+      },
+      {
+        "label": "via274",
+        "kind": "via",
+        "x": 144.7,
+        "y": 103.35,
+        "net": "GND",
+        "current_a": 0.0070864407236553165,
+        "share": 0.014172881447310633
+      },
+      {
+        "label": "via448",
+        "kind": "via",
+        "x": 129.3,
+        "y": 103.45,
+        "net": "GND",
+        "current_a": 0.004459489913320818,
+        "share": 0.008918979826641636
+      },
+      {
+        "label": "via525",
+        "kind": "via",
+        "x": 132.75,
+        "y": 100.3,
+        "net": "GND",
+        "current_a": 0.004459489913287445,
+        "share": 0.00891897982657489
+      },
+      {
+        "label": "via419",
+        "kind": "via",
+        "x": 134.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0044529157907113506,
+        "share": 0.008905831581422701
+      },
+      {
+        "label": "via361",
+        "kind": "via",
+        "x": 134.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.004078180948281658,
+        "share": 0.008156361896563316
+      },
+      {
+        "label": "via102",
+        "kind": "via",
+        "x": 146.0,
+        "y": 102.0,
+        "net": "GND",
+        "current_a": 0.0038981918767087465,
+        "share": 0.007796383753417493
+      },
+      {
+        "label": "via246",
+        "kind": "via",
+        "x": 146.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.0036833006094768674,
+        "share": 0.007366601218953735
+      },
+      {
+        "label": "via452",
+        "kind": "via",
+        "x": 130.199999,
+        "y": 104.9,
+        "net": "GND",
+        "current_a": 0.0028674855707582604,
+        "share": 0.005734971141516521
+      },
+      {
+        "label": "via380",
+        "kind": "via",
+        "x": 146.0,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.0019047994780678791,
+        "share": 0.0038095989561357582
+      },
+      {
+        "label": "via166",
+        "kind": "via",
+        "x": 130.4,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 0.001592004342602428,
+        "share": 0.003184008685204856
+      },
+      {
+        "label": "via303",
+        "kind": "via",
+        "x": 135.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0015064507439023112,
+        "share": 0.0030129014878046223
+      },
+      {
+        "label": "via438",
+        "kind": "via",
+        "x": 130.55,
+        "y": 98.9,
+        "net": "GND",
+        "current_a": 0.0014896608672655511,
+        "share": 0.0029793217345311022
+      },
+      {
+        "label": "via504",
+        "kind": "via",
+        "x": 147.5,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.0012837769142979875,
+        "share": 0.002567553828595975
+      },
+      {
+        "label": "via150",
+        "kind": "via",
+        "x": 148.4,
+        "y": 104.7,
+        "net": "GND",
+        "current_a": 0.0011775690200390174,
+        "share": 0.0023551380400780348
+      },
+      {
+        "label": "via191",
+        "kind": "via",
+        "x": 131.0,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.001157325671679911,
+        "share": 0.002314651343359822
+      },
+      {
+        "label": "via149",
+        "kind": "via",
+        "x": 135.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0010590036360945136,
+        "share": 0.0021180072721890273
+      },
+      {
+        "label": "via100",
+        "kind": "via",
+        "x": 146.0,
+        "y": 99.0,
+        "net": "GND",
+        "current_a": 0.0010098511793663536,
+        "share": 0.002019702358732707
+      },
+      {
+        "label": "via119",
+        "kind": "via",
+        "x": 127.6,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.000910936675567806,
+        "share": 0.001821873351135612
+      },
+      {
+        "label": "via501",
+        "kind": "via",
+        "x": 146.0,
+        "y": 106.5,
+        "net": "GND",
+        "current_a": 0.0008181453987517078,
+        "share": 0.0016362907975034156
+      },
+      {
+        "label": "via487",
+        "kind": "via",
+        "x": 146.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0007960747229966075,
+        "share": 0.001592149445993215
+      },
+      {
+        "label": "via133",
+        "kind": "via",
+        "x": 144.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0007619476567594355,
+        "share": 0.001523895313518871
+      },
+      {
+        "label": "via305",
+        "kind": "via",
+        "x": 147.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0007098478208617812,
+        "share": 0.0014196956417235624
+      },
+      {
+        "label": "via451",
+        "kind": "via",
+        "x": 143.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0007093871344088062,
+        "share": 0.0014187742688176123
+      },
+      {
+        "label": "via113",
+        "kind": "via",
+        "x": 129.5,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.0006992286148614284,
+        "share": 0.0013984572297228567
+      },
+      {
+        "label": "via310",
+        "kind": "via",
+        "x": 136.1,
+        "y": 94.7,
+        "net": "GND",
+        "current_a": 0.0006897486116963379,
+        "share": 0.0013794972233926758
+      },
+      {
+        "label": "via66",
+        "kind": "via",
+        "x": 137.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0006305555342298995,
+        "share": 0.001261111068459799
+      },
+      {
+        "label": "via385",
+        "kind": "via",
+        "x": 129.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0005496896997754986,
+        "share": 0.0010993793995509973
+      },
+      {
+        "label": "via92",
+        "kind": "via",
+        "x": 135.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.0005346795366846977,
+        "share": 0.0010693590733693954
+      },
+      {
+        "label": "via269",
+        "kind": "via",
+        "x": 128.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0005302424956407733,
+        "share": 0.0010604849912815466
+      },
+      {
+        "label": "via179",
+        "kind": "via",
+        "x": 135.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.0005127910075769653,
+        "share": 0.0010255820151539306
+      },
+      {
+        "label": "via314",
+        "kind": "via",
+        "x": 129.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.0004950915448651167,
+        "share": 0.0009901830897302334
+      },
+      {
+        "label": "via197",
+        "kind": "via",
+        "x": 137.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.0004485886831244802,
+        "share": 0.0008971773662489604
+      },
+      {
+        "label": "via168",
+        "kind": "via",
+        "x": 137.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00044424157253428165,
+        "share": 0.0008884831450685633
+      },
+      {
+        "label": "via287",
+        "kind": "via",
+        "x": 129.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00042870991165846323,
+        "share": 0.0008574198233169265
+      },
+      {
+        "label": "via324",
+        "kind": "via",
+        "x": 138.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.00042398985545146454,
+        "share": 0.0008479797109029291
+      },
+      {
+        "label": "via194",
+        "kind": "via",
+        "x": 146.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00040798748045454644,
+        "share": 0.0008159749609090929
+      },
+      {
+        "label": "via447",
+        "kind": "via",
+        "x": 135.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00040389000232737767,
+        "share": 0.0008077800046547553
+      },
+      {
+        "label": "via184",
+        "kind": "via",
+        "x": 137.0,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.0003823168749442959,
+        "share": 0.0007646337498885918
+      },
+      {
+        "label": "via493",
+        "kind": "via",
+        "x": 144.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0003791787061857864,
+        "share": 0.0007583574123715728
+      },
+      {
+        "label": "via409",
+        "kind": "via",
+        "x": 137.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0003722233446062893,
+        "share": 0.0007444466892125786
+      },
+      {
+        "label": "via115",
+        "kind": "via",
+        "x": 128.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.0003493287047145114,
+        "share": 0.0006986574094290228
+      },
+      {
+        "label": "via64",
+        "kind": "via",
+        "x": 143.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0003473521542405755,
+        "share": 0.000694704308481151
+      },
+      {
+        "label": "via97",
+        "kind": "via",
+        "x": 137.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00032849812535947094,
+        "share": 0.0006569962507189419
+      },
+      {
+        "label": "via389",
+        "kind": "via",
+        "x": 135.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00032203142936592863,
+        "share": 0.0006440628587318573
+      },
+      {
+        "label": "via497",
+        "kind": "via",
+        "x": 128.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0003166296643280751,
+        "share": 0.0006332593286561502
+      },
+      {
+        "label": "via238",
+        "kind": "via",
+        "x": 138.5,
+        "y": 96.5,
+        "net": "GND",
+        "current_a": 0.000313305658981162,
+        "share": 0.000626611317962324
+      },
+      {
+        "label": "via540",
+        "kind": "via",
+        "x": 148.4,
+        "y": 99.7,
+        "net": "GND",
+        "current_a": 0.00030249148401713963,
+        "share": 0.0006049829680342793
+      },
+      {
+        "label": "via110",
+        "kind": "via",
+        "x": 131.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.0002877047394912744,
+        "share": 0.0005754094789825488
+      },
+      {
+        "label": "via237",
+        "kind": "via",
+        "x": 141.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00028661606056070354,
+        "share": 0.0005732321211214071
+      },
+      {
+        "label": "via511",
+        "kind": "via",
+        "x": 138.7,
+        "y": 112.55,
+        "net": "GND",
+        "current_a": 0.00027526917887624576,
+        "share": 0.0005505383577524915
+      },
+      {
+        "label": "via330",
+        "kind": "via",
+        "x": 129.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.0002626487207345562,
+        "share": 0.0005252974414691124
+      },
+      {
+        "label": "via106",
+        "kind": "via",
+        "x": 140.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.0002586080598885659,
+        "share": 0.0005172161197771318
+      },
+      {
+        "label": "via543",
+        "kind": "via",
+        "x": 138.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00025773218955040965,
+        "share": 0.0005154643791008193
+      },
+      {
+        "label": "via123",
+        "kind": "via",
+        "x": 148.35,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.0002546835264753201,
+        "share": 0.0005093670529506402
+      },
+      {
+        "label": "via462",
+        "kind": "via",
+        "x": 146.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00023955035886862524,
+        "share": 0.0004791007177372505
+      },
+      {
+        "label": "via520",
+        "kind": "via",
+        "x": 144.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00023673650294126592,
+        "share": 0.00047347300588253185
+      },
+      {
+        "label": "via348",
+        "kind": "via",
+        "x": 141.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00023120003069301444,
+        "share": 0.0004624000613860289
+      },
+      {
+        "label": "via321",
+        "kind": "via",
+        "x": 128.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0002305145949435046,
+        "share": 0.0004610291898870092
+      },
+      {
+        "label": "via77",
+        "kind": "via",
+        "x": 144.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00020946527272664643,
+        "share": 0.00041893054545329286
+      },
+      {
+        "label": "via359",
+        "kind": "via",
+        "x": 144.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00019972125742733429,
+        "share": 0.00039944251485466857
+      },
+      {
+        "label": "via445",
+        "kind": "via",
+        "x": 138.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00019884088194611522,
+        "share": 0.00039768176389223044
+      },
+      {
+        "label": "via210",
+        "kind": "via",
+        "x": 129.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.00019793001061885088,
+        "share": 0.00039586002123770175
+      },
+      {
+        "label": "via65",
+        "kind": "via",
+        "x": 140.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00018739919240603285,
+        "share": 0.0003747983848120657
+      },
+      {
+        "label": "via363",
+        "kind": "via",
+        "x": 140.0,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 0.00018508083567285956,
+        "share": 0.0003701616713457191
+      },
+      {
+        "label": "via278",
+        "kind": "via",
+        "x": 138.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00018349675573381936,
+        "share": 0.0003669935114676387
+      },
+      {
+        "label": "via490",
+        "kind": "via",
+        "x": 143.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0001822636694776267,
+        "share": 0.0003645273389552534
+      },
+      {
+        "label": "via406",
+        "kind": "via",
+        "x": 140.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00017197118859924425,
+        "share": 0.0003439423771984885
+      },
+      {
+        "label": "via107",
+        "kind": "via",
+        "x": 141.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00017107647473848793,
+        "share": 0.00034215294947697586
+      },
+      {
+        "label": "via388",
+        "kind": "via",
+        "x": 128.65,
+        "y": 106.4,
+        "net": "GND",
+        "current_a": 0.00015556718986153457,
+        "share": 0.00031113437972306914
+      },
+      {
+        "label": "via547",
+        "kind": "via",
+        "x": 141.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 0.0001528081133444433,
+        "share": 0.0003056162266888866
+      },
+      {
+        "label": "via372",
+        "kind": "via",
+        "x": 146.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00014699896566591392,
+        "share": 0.00029399793133182784
+      },
+      {
+        "label": "via427",
+        "kind": "via",
+        "x": 147.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.0001405355501509749,
+        "share": 0.0002810711003019498
+      },
+      {
+        "label": "via276",
+        "kind": "via",
+        "x": 147.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00012609360831865996,
+        "share": 0.0002521872166373199
+      },
+      {
+        "label": "via453",
+        "kind": "via",
+        "x": 146.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00012455377887090062,
+        "share": 0.00024910755774180124
+      },
+      {
+        "label": "via338",
+        "kind": "via",
+        "x": 126.85,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 0.00012173004634336219,
+        "share": 0.00024346009268672437
+      },
+      {
+        "label": "via241",
+        "kind": "via",
+        "x": 147.5,
+        "y": 100.5,
+        "net": "GND",
+        "current_a": 0.00011805147197566349,
+        "share": 0.00023610294395132699
+      },
+      {
+        "label": "via332",
+        "kind": "via",
+        "x": 144.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00010981981403354378,
+        "share": 0.00021963962806708756
+      },
+      {
+        "label": "via186",
+        "kind": "via",
+        "x": 131.25,
+        "y": 89.25,
+        "net": "GND",
+        "current_a": 0.0001090457182091505,
+        "share": 0.000218091436418301
+      },
+      {
+        "label": "via471",
+        "kind": "via",
+        "x": 143.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00010861785934017188,
+        "share": 0.00021723571868034376
+      },
+      {
+        "label": "via101",
+        "kind": "via",
+        "x": 143.85,
+        "y": 113.9,
+        "net": "GND",
+        "current_a": 8.54211130533892e-05,
+        "share": 0.0001708422261067784
+      },
+      {
+        "label": "via494",
+        "kind": "via",
+        "x": 149.35,
+        "y": 110.75,
+        "net": "GND",
+        "current_a": 8.475952902275535e-05,
+        "share": 0.0001695190580455107
+      },
+      {
+        "label": "via519",
+        "kind": "via",
+        "x": 147.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 8.475500566681303e-05,
+        "share": 0.00016951001133362606
+      },
+      {
+        "label": "via236",
+        "kind": "via",
+        "x": 146.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 7.122804276186782e-05,
+        "share": 0.00014245608552373564
+      },
+      {
+        "label": "via232",
+        "kind": "via",
+        "x": 143.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 6.527156927469411e-05,
+        "share": 0.00013054313854938822
+      },
+      {
+        "label": "via255",
+        "kind": "via",
+        "x": 144.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 6.4261916251527e-05,
+        "share": 0.000128523832503054
+      },
+      {
+        "label": "via137",
+        "kind": "via",
+        "x": 147.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 6.20744028550611e-05,
+        "share": 0.0001241488057101222
+      },
+      {
+        "label": "via125",
+        "kind": "via",
+        "x": 131.25,
+        "y": 90.2,
+        "net": "GND",
+        "current_a": 5.5763750680532615e-05,
+        "share": 0.00011152750136106523
+      },
+      {
+        "label": "via234",
+        "kind": "via",
+        "x": 146.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 5.002126393662195e-05,
+        "share": 0.0001000425278732439
+      },
+      {
+        "label": "via79",
+        "kind": "via",
+        "x": 144.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 4.455549753558274e-05,
+        "share": 8.911099507116549e-05
+      },
+      {
+        "label": "via163",
+        "kind": "via",
+        "x": 143.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 4.318566912827722e-05,
+        "share": 8.637133825655444e-05
+      },
+      {
+        "label": "via245",
+        "kind": "via",
+        "x": 147.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 3.9511380111271575e-05,
+        "share": 7.902276022254315e-05
+      },
+      {
+        "label": "via280",
+        "kind": "via",
+        "x": 128.65,
+        "y": 107.4,
+        "net": "GND",
+        "current_a": 3.3837143515829186e-05,
+        "share": 6.767428703165837e-05
+      },
+      {
+        "label": "via362",
+        "kind": "via",
+        "x": 140.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 2.4702831225929384e-05,
+        "share": 4.940566245185877e-05
+      },
+      {
+        "label": "via463",
+        "kind": "via",
+        "x": 141.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 2.470283115794094e-05,
+        "share": 4.940566231588188e-05
+      },
+      {
+        "label": "via143",
+        "kind": "via",
+        "x": 136.7,
+        "y": 90.25,
+        "net": "GND",
+        "current_a": 1.9781195109488464e-05,
+        "share": 3.956239021897693e-05
+      },
+      {
+        "label": "via399",
+        "kind": "via",
+        "x": 147.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 1.5382542918219248e-05,
+        "share": 3.0765085836438497e-05
+      },
+      {
+        "label": "via286",
+        "kind": "via",
+        "x": 146.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 7.0499268774869525e-06,
+        "share": 1.4099853754973905e-05
+      }
+    ],
+    "layers": [
+      {
+        "name": "F.Cu",
+        "max_j_a_mm2": 55.603354043031416,
+        "has_current": true
+      },
+      {
+        "name": "B.Cu",
+        "max_j_a_mm2": 1.7093193056918325,
+        "has_current": true
+      }
+    ]
+  },
+  "hot": {
+    "mode": "dc",
+    "loop": {
+      "name": "hot (on \u2212 off)",
+      "pads": "",
+      "components": {}
+    },
+    "geometry": null,
+    "settings": {
+      "sigma_s_per_m": 58000000.0,
+      "plating_um": 25.0,
+      "cell_mm": null,
+      "target_cells": 400000,
+      "min_cell_mm": 0.02,
+      "max_cell_mm": 0.25,
+      "supersample": 4,
+      "current_a": 0.5,
+      "source_ref": null,
+      "direct_max_unknowns": 1000000,
+      "window_margin_mm": 10.0
+    },
+    "assumptions": [],
+    "warnings": [],
+    "stats": {
+      "method": "direct (SuperLU)",
+      "unknowns": 374526,
+      "seconds": 3.489,
+      "residual": 5.2446935683292395e-12,
+      "cell_mm": 0.04903220648917946
+    },
+    "current_a": 0.5,
+    "total_copper_r_mohm": 0.0,
+    "copper_loss_mw": 0.0,
+    "segments": [],
+    "vias": [
+      {
+        "label": "via180",
+        "kind": "via",
+        "x": 137.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.029993227182779268,
+        "share": 0.059986454365558536
+      },
+      {
+        "label": "via295",
+        "kind": "via",
+        "x": 134.95,
+        "y": 102.45,
+        "net": "GND",
+        "current_a": 0.012951143927447763,
+        "share": 0.025902287854895525
+      },
+      {
+        "label": "via294",
+        "kind": "via",
+        "x": 142.25,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.009802406532930623,
+        "share": 0.019604813065861246
+      },
+      {
+        "label": "via312",
+        "kind": "via",
+        "x": 140.2,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.008264993934572772,
+        "share": 0.016529987869145543
+      },
+      {
+        "label": "via439",
+        "kind": "via",
+        "x": 140.05,
+        "y": 101.9,
+        "net": "GND",
+        "current_a": 0.006096715523904755,
+        "share": 0.01219343104780951
+      },
+      {
+        "label": "via486",
+        "kind": "via",
+        "x": 138.45,
+        "y": 100.95,
+        "net": "GND",
+        "current_a": 0.004988507915080258,
+        "share": 0.009977015830160516
+      },
+      {
+        "label": "via517",
+        "kind": "via",
+        "x": 140.35,
+        "y": 106.0,
+        "net": "GND",
+        "current_a": 0.004701030159811603,
+        "share": 0.009402060319623207
+      },
+      {
+        "label": "via93",
+        "kind": "via",
+        "x": 141.5,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.0033882029976682534,
+        "share": 0.006776405995336507
+      },
+      {
+        "label": "via238",
+        "kind": "via",
+        "x": 138.5,
+        "y": 96.5,
+        "net": "GND",
+        "current_a": 0.002722347097240934,
+        "share": 0.005444694194481868
+      },
+      {
+        "label": "via419",
+        "kind": "via",
+        "x": 134.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0025741016264682363,
+        "share": 0.005148203252936473
+      },
+      {
+        "label": "via361",
+        "kind": "via",
+        "x": 134.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0023585315286125076,
+        "share": 0.004717063057225015
+      },
+      {
+        "label": "via525",
+        "kind": "via",
+        "x": 132.75,
+        "y": 100.3,
+        "net": "GND",
+        "current_a": 0.00198578796932322,
+        "share": 0.00397157593864644
+      },
+      {
+        "label": "via448",
+        "kind": "via",
+        "x": 129.3,
+        "y": 103.45,
+        "net": "GND",
+        "current_a": 0.0019857879692993614,
+        "share": 0.003971575938598723
+      },
+      {
+        "label": "via320",
+        "kind": "via",
+        "x": 143.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.0017791700673359095,
+        "share": 0.003558340134671819
+      },
+      {
+        "label": "via452",
+        "kind": "via",
+        "x": 130.199999,
+        "y": 104.9,
+        "net": "GND",
+        "current_a": 0.0012768766032371735,
+        "share": 0.002553753206474347
+      },
+      {
+        "label": "via438",
+        "kind": "via",
+        "x": 130.55,
+        "y": 98.9,
+        "net": "GND",
+        "current_a": 0.000857264914362666,
+        "share": 0.001714529828725332
+      },
+      {
+        "label": "via274",
+        "kind": "via",
+        "x": 144.7,
+        "y": 103.35,
+        "net": "GND",
+        "current_a": 0.0008393757936217853,
+        "share": 0.0016787515872435706
+      },
+      {
+        "label": "via303",
+        "kind": "via",
+        "x": 135.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0008187105947169517,
+        "share": 0.0016374211894339035
+      },
+      {
+        "label": "via166",
+        "kind": "via",
+        "x": 130.4,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 0.0007089113660389339,
+        "share": 0.0014178227320778677
+      },
+      {
+        "label": "via191",
+        "kind": "via",
+        "x": 131.0,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.0006654902803947621,
+        "share": 0.0013309805607895242
+      },
+      {
+        "label": "via149",
+        "kind": "via",
+        "x": 135.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0006171973967222505,
+        "share": 0.001234394793444501
+      },
+      {
+        "label": "via119",
+        "kind": "via",
+        "x": 127.6,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.0005235791046217537,
+        "share": 0.0010471582092435074
+      },
+      {
+        "label": "via246",
+        "kind": "via",
+        "x": 146.0,
+        "y": 103.5,
+        "net": "GND",
+        "current_a": 0.00046593982269340327,
+        "share": 0.0009318796453868065
+      },
+      {
+        "label": "via102",
+        "kind": "via",
+        "x": 146.0,
+        "y": 102.0,
+        "net": "GND",
+        "current_a": 0.0004520171765769413,
+        "share": 0.0009040343531538826
+      },
+      {
+        "label": "via113",
+        "kind": "via",
+        "x": 129.5,
+        "y": 97.5,
+        "net": "GND",
+        "current_a": 0.0004020594198414409,
+        "share": 0.0008041188396828818
+      },
+      {
+        "label": "via487",
+        "kind": "via",
+        "x": 146.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0003592586620885715,
+        "share": 0.000718517324177143
+      },
+      {
+        "label": "via305",
+        "kind": "via",
+        "x": 147.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0003322856820871381,
+        "share": 0.0006645713641742762
+      },
+      {
+        "label": "via133",
+        "kind": "via",
+        "x": 144.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.0003308359174387508,
+        "share": 0.0006616718348775016
+      },
+      {
+        "label": "via385",
+        "kind": "via",
+        "x": 129.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00031576078225801574,
+        "share": 0.0006315215645160315
+      },
+      {
+        "label": "via269",
+        "kind": "via",
+        "x": 128.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00030469732187373745,
+        "share": 0.0006093946437474749
+      },
+      {
+        "label": "via310",
+        "kind": "via",
+        "x": 136.1,
+        "y": 94.7,
+        "net": "GND",
+        "current_a": 0.0002963810485020782,
+        "share": 0.0005927620970041564
+      },
+      {
+        "label": "via66",
+        "kind": "via",
+        "x": 137.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.0002907749079917615,
+        "share": 0.000581549815983523
+      },
+      {
+        "label": "via314",
+        "kind": "via",
+        "x": 129.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00028363902141871356,
+        "share": 0.0005672780428374271
+      },
+      {
+        "label": "via451",
+        "kind": "via",
+        "x": 143.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00027244146413037113,
+        "share": 0.0005448829282607423
+      },
+      {
+        "label": "via380",
+        "kind": "via",
+        "x": 146.0,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.0002682647046478744,
+        "share": 0.0005365294092957488
+      },
+      {
+        "label": "via241",
+        "kind": "via",
+        "x": 147.5,
+        "y": 100.5,
+        "net": "GND",
+        "current_a": 0.00024963346967068545,
+        "share": 0.0004992669393413709
+      },
+      {
+        "label": "via287",
+        "kind": "via",
+        "x": 129.5,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.00024627531135167806,
+        "share": 0.0004925506227033561
+      },
+      {
+        "label": "via409",
+        "kind": "via",
+        "x": 137.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.0002307298581956649,
+        "share": 0.0004614597163913298
+      },
+      {
+        "label": "via501",
+        "kind": "via",
+        "x": 146.0,
+        "y": 106.5,
+        "net": "GND",
+        "current_a": 0.00021406407565106476,
+        "share": 0.0004281281513021295
+      },
+      {
+        "label": "via197",
+        "kind": "via",
+        "x": 137.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00021320819018845444,
+        "share": 0.0004264163803769089
+      },
+      {
+        "label": "via92",
+        "kind": "via",
+        "x": 135.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.000208840127515189,
+        "share": 0.000417680255030378
+      },
+      {
+        "label": "via179",
+        "kind": "via",
+        "x": 135.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.0002069021126444811,
+        "share": 0.0004138042252889622
+      },
+      {
+        "label": "via115",
+        "kind": "via",
+        "x": 128.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.00019986280506396187,
+        "share": 0.00039972561012792374
+      },
+      {
+        "label": "via504",
+        "kind": "via",
+        "x": 147.5,
+        "y": 105.0,
+        "net": "GND",
+        "current_a": 0.00018507586805237156,
+        "share": 0.0003701517361047431
+      },
+      {
+        "label": "via497",
+        "kind": "via",
+        "x": 128.0,
+        "y": 96.0,
+        "net": "GND",
+        "current_a": 0.000181892125995488,
+        "share": 0.000363784251990976
+      },
+      {
+        "label": "via194",
+        "kind": "via",
+        "x": 146.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00018076142977930715,
+        "share": 0.0003615228595586143
+      },
+      {
+        "label": "via110",
+        "kind": "via",
+        "x": 131.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 0.00016422695557289732,
+        "share": 0.00032845391114579464
+      },
+      {
+        "label": "via493",
+        "kind": "via",
+        "x": 144.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00015644109462680512,
+        "share": 0.00031288218925361024
+      },
+      {
+        "label": "via150",
+        "kind": "via",
+        "x": 148.4,
+        "y": 104.7,
+        "net": "GND",
+        "current_a": 0.0001559962734078604,
+        "share": 0.0003119925468157208
+      },
+      {
+        "label": "via330",
+        "kind": "via",
+        "x": 129.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 0.0001495654677717044,
+        "share": 0.0002991309355434088
+      },
+      {
+        "label": "via447",
+        "kind": "via",
+        "x": 135.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.0001421090311255332,
+        "share": 0.0002842180622510664
+      },
+      {
+        "label": "via321",
+        "kind": "via",
+        "x": 128.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.00013155283344140175,
+        "share": 0.0002631056668828035
+      },
+      {
+        "label": "via168",
+        "kind": "via",
+        "x": 137.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 0.00013033280424798325,
+        "share": 0.0002606656084959665
+      },
+      {
+        "label": "via184",
+        "kind": "via",
+        "x": 137.0,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.00012788391323283877,
+        "share": 0.00025576782646567753
+      },
+      {
+        "label": "via97",
+        "kind": "via",
+        "x": 137.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 0.00012178949622279188,
+        "share": 0.00024357899244558377
+      },
+      {
+        "label": "via324",
+        "kind": "via",
+        "x": 138.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 0.00012062336003267705,
+        "share": 0.0002412467200653541
+      },
+      {
+        "label": "via123",
+        "kind": "via",
+        "x": 148.35,
+        "y": 93.1,
+        "net": "GND",
+        "current_a": 0.00012000033655248615,
+        "share": 0.0002400006731049723
+      },
+      {
+        "label": "via64",
+        "kind": "via",
+        "x": 143.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.0001189653508143514,
+        "share": 0.0002379307016287028
+      },
+      {
+        "label": "via210",
+        "kind": "via",
+        "x": 129.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 0.00011216121376641506,
+        "share": 0.00022432242753283013
+      },
+      {
+        "label": "via389",
+        "kind": "via",
+        "x": 135.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 0.00010370078957829953,
+        "share": 0.00020740157915659905
+      },
+      {
+        "label": "via462",
+        "kind": "via",
+        "x": 146.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 0.00010327538973861107,
+        "share": 0.00020655077947722214
+      },
+      {
+        "label": "via278",
+        "kind": "via",
+        "x": 138.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 0.00010133672176880788,
+        "share": 0.00020267344353761576
+      },
+      {
+        "label": "via101",
+        "kind": "via",
+        "x": 143.85,
+        "y": 113.9,
+        "net": "GND",
+        "current_a": 9.46106548304935e-05,
+        "share": 0.000189221309660987
+      },
+      {
+        "label": "via511",
+        "kind": "via",
+        "x": 138.7,
+        "y": 112.55,
+        "net": "GND",
+        "current_a": 9.007553976724607e-05,
+        "share": 0.00018015107953449214
+      },
+      {
+        "label": "via348",
+        "kind": "via",
+        "x": 141.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 8.538483515114554e-05,
+        "share": 0.00017076967030229108
+      },
+      {
+        "label": "via100",
+        "kind": "via",
+        "x": 146.0,
+        "y": 99.0,
+        "net": "GND",
+        "current_a": 8.227750770504626e-05,
+        "share": 0.0001645550154100925
+      },
+      {
+        "label": "via359",
+        "kind": "via",
+        "x": 144.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 7.847189085491825e-05,
+        "share": 0.0001569437817098365
+      },
+      {
+        "label": "via362",
+        "kind": "via",
+        "x": 140.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 7.739454345267687e-05,
+        "share": 0.00015478908690535375
+      },
+      {
+        "label": "via463",
+        "kind": "via",
+        "x": 141.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 7.739454341735128e-05,
+        "share": 0.00015478908683470255
+      },
+      {
+        "label": "via106",
+        "kind": "via",
+        "x": 140.0,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 7.704159909287456e-05,
+        "share": 0.00015408319818574912
+      },
+      {
+        "label": "via388",
+        "kind": "via",
+        "x": 128.65,
+        "y": 106.4,
+        "net": "GND",
+        "current_a": 6.927327267986663e-05,
+        "share": 0.00013854654535973326
+      },
+      {
+        "label": "via547",
+        "kind": "via",
+        "x": 141.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 6.795915943246948e-05,
+        "share": 0.00013591831886493896
+      },
+      {
+        "label": "via372",
+        "kind": "via",
+        "x": 146.0,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 6.543383169621919e-05,
+        "share": 0.00013086766339243837
+      },
+      {
+        "label": "via427",
+        "kind": "via",
+        "x": 147.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 6.338169030601056e-05,
+        "share": 0.00012676338061202113
+      },
+      {
+        "label": "via445",
+        "kind": "via",
+        "x": 138.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 6.293607511545133e-05,
+        "share": 0.00012587215023090266
+      },
+      {
+        "label": "via540",
+        "kind": "via",
+        "x": 148.4,
+        "y": 99.7,
+        "net": "GND",
+        "current_a": 6.164914821071431e-05,
+        "share": 0.00012329829642142862
+      },
+      {
+        "label": "via65",
+        "kind": "via",
+        "x": 140.0,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 6.128233632820713e-05,
+        "share": 0.00012256467265641427
+      },
+      {
+        "label": "via363",
+        "kind": "via",
+        "x": 140.0,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 6.114688563109422e-05,
+        "share": 0.00012229377126218844
+      },
+      {
+        "label": "via186",
+        "kind": "via",
+        "x": 131.25,
+        "y": 89.25,
+        "net": "GND",
+        "current_a": 5.868757177136248e-05,
+        "share": 0.00011737514354272495
+      },
+      {
+        "label": "via543",
+        "kind": "via",
+        "x": 138.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 5.7815115026261344e-05,
+        "share": 0.00011563023005252269
+      },
+      {
+        "label": "via490",
+        "kind": "via",
+        "x": 143.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 5.716113804654863e-05,
+        "share": 0.00011432227609309726
+      },
+      {
+        "label": "via338",
+        "kind": "via",
+        "x": 126.85,
+        "y": 109.55,
+        "net": "GND",
+        "current_a": 5.42057660427978e-05,
+        "share": 0.0001084115320855956
+      },
+      {
+        "label": "via453",
+        "kind": "via",
+        "x": 146.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 5.2854452963526096e-05,
+        "share": 0.00010570890592705219
+      },
+      {
+        "label": "via237",
+        "kind": "via",
+        "x": 141.5,
+        "y": 94.5,
+        "net": "GND",
+        "current_a": 4.759185878512874e-05,
+        "share": 9.518371757025749e-05
+      },
+      {
+        "label": "via332",
+        "kind": "via",
+        "x": 144.5,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 4.1634080848576235e-05,
+        "share": 8.326816169715247e-05
+      },
+      {
+        "label": "via143",
+        "kind": "via",
+        "x": 136.7,
+        "y": 90.25,
+        "net": "GND",
+        "current_a": 3.9556475019427254e-05,
+        "share": 7.911295003885451e-05
+      },
+      {
+        "label": "via519",
+        "kind": "via",
+        "x": 147.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 3.7702939183479996e-05,
+        "share": 7.540587836695999e-05
+      },
+      {
+        "label": "via471",
+        "kind": "via",
+        "x": 143.0,
+        "y": 91.5,
+        "net": "GND",
+        "current_a": 3.310733211228801e-05,
+        "share": 6.621466422457602e-05
+      },
+      {
+        "label": "via107",
+        "kind": "via",
+        "x": 141.5,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 3.11640926557295e-05,
+        "share": 6.2328185311459e-05
+      },
+      {
+        "label": "via236",
+        "kind": "via",
+        "x": 146.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 2.9814746677858686e-05,
+        "share": 5.962949335571737e-05
+      },
+      {
+        "label": "via125",
+        "kind": "via",
+        "x": 131.25,
+        "y": 90.2,
+        "net": "GND",
+        "current_a": 2.891635611522749e-05,
+        "share": 5.783271223045498e-05
+      },
+      {
+        "label": "via137",
+        "kind": "via",
+        "x": 147.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 2.735141756898061e-05,
+        "share": 5.470283513796122e-05
+      },
+      {
+        "label": "via255",
+        "kind": "via",
+        "x": 144.5,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 2.4128356888488838e-05,
+        "share": 4.8256713776977675e-05
+      },
+      {
+        "label": "via77",
+        "kind": "via",
+        "x": 144.5,
+        "y": 108.0,
+        "net": "GND",
+        "current_a": 2.129819808452155e-05,
+        "share": 4.25963961690431e-05
+      },
+      {
+        "label": "via232",
+        "kind": "via",
+        "x": 143.0,
+        "y": 90.0,
+        "net": "GND",
+        "current_a": 2.1078889714169293e-05,
+        "share": 4.2157779428338585e-05
+      },
+      {
+        "label": "via234",
+        "kind": "via",
+        "x": 146.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 2.0814151709056424e-05,
+        "share": 4.162830341811285e-05
+      },
+      {
+        "label": "via79",
+        "kind": "via",
+        "x": 144.5,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 1.6885529263438325e-05,
+        "share": 3.377105852687665e-05
+      },
+      {
+        "label": "via280",
+        "kind": "via",
+        "x": 128.65,
+        "y": 107.4,
+        "net": "GND",
+        "current_a": 1.5067506638240441e-05,
+        "share": 3.0135013276480882e-05
+      },
+      {
+        "label": "via163",
+        "kind": "via",
+        "x": 143.0,
+        "y": 88.5,
+        "net": "GND",
+        "current_a": 1.4937295761005198e-05,
+        "share": 2.9874591522010395e-05
+      },
+      {
+        "label": "via406",
+        "kind": "via",
+        "x": 140.0,
+        "y": 93.0,
+        "net": "GND",
+        "current_a": 1.2589204817848226e-05,
+        "share": 2.5178409635696452e-05
+      },
+      {
+        "label": "via520",
+        "kind": "via",
+        "x": 144.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 1.1976550593752362e-05,
+        "share": 2.3953101187504725e-05
+      },
+      {
+        "label": "via473",
+        "kind": "via",
+        "x": 147.5,
+        "y": 112.5,
+        "net": "GND",
+        "current_a": 8.978789320917652e-06,
+        "share": 1.7957578641835305e-05
+      },
+      {
+        "label": "via276",
+        "kind": "via",
+        "x": 147.5,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 7.99798711995385e-06,
+        "share": 1.59959742399077e-05
+      },
+      {
+        "label": "via494",
+        "kind": "via",
+        "x": 149.35,
+        "y": 110.75,
+        "net": "GND",
+        "current_a": 5.355785362746101e-06,
+        "share": 1.0711570725492202e-05
+      },
+      {
+        "label": "via286",
+        "kind": "via",
+        "x": 146.0,
+        "y": 109.5,
+        "net": "GND",
+        "current_a": 4.156073802831367e-06,
+        "share": 8.312147605662733e-06
+      },
+      {
+        "label": "via399",
+        "kind": "via",
+        "x": 147.5,
+        "y": 114.0,
+        "net": "GND",
+        "current_a": 2.319090381214695e-06,
+        "share": 4.63818076242939e-06
+      },
+      {
+        "label": "via245",
+        "kind": "via",
+        "x": 147.5,
+        "y": 111.0,
+        "net": "GND",
+        "current_a": 1.1596022869482541e-06,
+        "share": 2.3192045738965083e-06
+      }
+    ],
+    "layers": [
+      {
+        "name": "F.Cu",
+        "max_j_a_mm2": 31.107418802032296,
+        "has_current": true
+      },
+      {
+        "name": "B.Cu",
+        "max_j_a_mm2": 0.8621906458568944,
+        "has_current": true
+      }
+    ]
+  }
+}
