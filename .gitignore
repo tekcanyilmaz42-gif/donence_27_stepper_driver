@@ -1,6 +1,19 @@
-.history/
+# KiCad yerel oturum ve yedek dosyaları
 *.kicad_prl
 *-backups/
-*.bak
-*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+fp-info-cache
+
+# Genel yerel / gizli dosyalar
+.history/
 __pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
